@@ -293,6 +293,24 @@ footer.end details[open] summary { margin-bottom: .75rem; }
 :root[data-salle] .hide-salle { display: none; }
 [hidden] { display: none !important; }
 
+/* Mots du lexique : soulignés dans le texte, bulle au survol, au focus ou au toucher */
+.term {
+  cursor: help; text-decoration: underline dotted; text-decoration-color: var(--gold);
+  text-decoration-thickness: 1.5px; text-underline-offset: 3px; border-radius: 2px;
+}
+.term:hover, .term[aria-expanded="true"] { color: var(--gold); }
+.bubble {
+  position: fixed; z-index: 20; max-width: min(19rem, calc(100vw - 24px));
+  padding: .7rem .85rem; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  background: var(--surface); color: var(--ink); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .9);
+  font-family: var(--font-ui); font-size: .84rem; line-height: 1.5; pointer-events: none;
+  opacity: 0; transform: translateY(4px); transition: opacity .15s ease, transform .15s ease;
+}
+.bubble.on { opacity: 1; transform: none; }
+.bubble b { display: block; margin-bottom: .15rem; font-family: var(--font-display); font-weight: 400; font-size: 1.05rem; color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .bubble { transition: none; } }
+
+
 /* Billetterie */
 .ticket {
   display: inline-flex; align-items: center; gap: .7rem;
@@ -1271,6 +1289,118 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     buildSteps();
     paint();
   }
+
+
+  /* ---------- Mots du lexique : bulles explicatives ---------- */
+  var PATTERNS = {
+    fr: { 'Ut': /\but\b/, 'KV 427': /KV 427/, 'Messe': /\b[Mm]esses?\b/, 'Double chœur': /[Dd]oubles? chœurs?/,
+          'Fugue': /\b[Ff]ugues?\b/, 'Air': /\b[Aa]irs?\b/, 'Vocalise': /\b[Vv]ocalises?\b/, 'Cadence': /\b[Cc]adences?\b/,
+          'Rythme pointé': /[Rr]ythmes? pointés?/, 'Tutti': /\b[Tt]utti\b/ },
+    en: { 'K. 427': /K\. 427/, 'Mass': /\bMass(?:es)?\b/, 'Double choir': /\b[Dd]ouble (?:choir|chorus)(?:e?s)?\b/,
+          'Fugue': /\b[Ff]ugues?\b/, 'Aria': /\b[Aa]rias?\b/, 'Run (vocalise)': /\bruns\b/, 'Cadenza': /\b[Cc]adenzas?\b/,
+          'Dotted rhythm': /\b[Dd]otted rhythms?\b/, 'Tutti': /\b[Tt]utti\b/ }
+  };
+  var SKIP = 'h1, h2, h3, a, .tag, .sec-label, .where, .bi, .prog .t, .part-title, summary, .lex, button, .term';
+  var bubble = document.createElement('div');
+  bubble.className = 'bubble'; bubble.id = 'bubble'; bubble.setAttribute('role', 'tooltip');
+  document.body.appendChild(bubble);
+  var openTerm = null;
+
+  function wrapTerms(m, l) {
+    var defs = {};
+    m.querySelectorAll('.lex div').forEach(function (d) {
+      defs[d.querySelector('dt').textContent.trim()] = d.querySelector('dd').innerHTML;
+    });
+    /* « messe » et « ut » reviennent partout : soulignés une seule fois dans la page */
+    var once = { 'Messe': 1, 'Ut': 1, 'Mass': 1 }, done = {};
+    var scopes = m.querySelectorAll('article.mvt, section');
+    scopes.forEach(function (scope) {
+      if (scope.querySelector('.lex')) return;
+      Object.keys(PATTERNS[l]).forEach(function (name) {
+        if (!defs[name] || done[name]) return;
+        var re = PATTERNS[l][name];
+        var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (n) {
+            var p = n.parentElement;
+            if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+            /* une section ne couvre pas les fiches de mouvement qu'elle contient */
+            if (scope.tagName === 'SECTION' && p.closest('article.mvt')) return NodeFilter.FILTER_REJECT;
+            return re.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+          }
+        });
+        var node = walker.nextNode();
+        if (!node) return;
+        if (once[name]) done[name] = true;
+        var match = node.nodeValue.match(re);
+        var after = node.splitText(match.index);
+        after.splitText(match[0].length);
+        var span = document.createElement('span');
+        span.className = 'term'; span.tabIndex = 0;
+        span.setAttribute('data-term', name);
+        span.setAttribute('aria-expanded', 'false');
+        span._def = defs[name];
+        after.parentNode.replaceChild(span, after);
+        span.appendChild(after);
+      });
+    });
+  }
+
+  function place(t) {
+    var r = t.getBoundingClientRect(), b = bubble.getBoundingClientRect(), gap = 8, margin = 12;
+    var top = r.top - b.height - gap;
+    var minTop = bar.getBoundingClientRect().bottom + gap;
+    if (top < minTop) top = r.bottom + gap;
+    var left = r.left + r.width / 2 - b.width / 2;
+    left = Math.max(margin, Math.min(left, window.innerWidth - b.width - margin));
+    bubble.style.top = top + 'px'; bubble.style.left = left + 'px';
+  }
+  function show(t) {
+    if (openTerm && openTerm !== t) openTerm.setAttribute('aria-expanded', 'false');
+    openTerm = t;
+    bubble.innerHTML = '<b></b>';
+    bubble.firstChild.textContent = t.getAttribute('data-term').replace(/ \(.*\)$/, '');
+    bubble.insertAdjacentHTML('beforeend', t._def);
+    t.setAttribute('aria-expanded', 'true');
+    t.setAttribute('aria-describedby', 'bubble');
+    bubble.style.top = '-999px'; bubble.style.left = '0px';
+    bubble.classList.add('on');
+    place(t);
+  }
+  function hide() {
+    if (!openTerm) return;
+    openTerm.setAttribute('aria-expanded', 'false');
+    openTerm.removeAttribute('aria-describedby');
+    openTerm = null;
+    bubble.classList.remove('on');
+  }
+  var canHover = matchMedia('(hover: hover)').matches;
+  document.addEventListener('mouseover', function (e) {
+    if (!canHover) return;
+    var t = e.target.closest && e.target.closest('.term');
+    if (t) show(t); else if (openTerm) hide();
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.term');
+    if (t) { if (openTerm === t && !canHover) hide(); else show(t); }
+    else hide();
+  });
+  /* Le focus clavier ouvre la bulle ; le focus causé par un toucher est laissé au clic, qui ouvre ou referme */
+  var pointer = false;
+  document.addEventListener('pointerdown', function () { pointer = true; }, true);
+  document.addEventListener('click', function () { pointer = false; }, true);
+  document.addEventListener('focusin', function (e) { if (!pointer && e.target.classList && e.target.classList.contains('term')) show(e.target); });
+  document.addEventListener('focusout', function (e) { if (e.target === openTerm) hide(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+  /* Au défilement, la bulle suit le mot, et se ferme quand il sort de l'écran */
+  window.addEventListener('scroll', function () {
+    if (!openTerm) return;
+    var r = openTerm.getBoundingClientRect();
+    if (r.bottom < bar.getBoundingClientRect().bottom || r.top > window.innerHeight) hide(); else place(openTerm);
+  }, { passive: true });
+  window.addEventListener('resize', hide);
+
+  wrapTerms(document.querySelector('main[data-lang="fr"]'), 'fr');
+  wrapTerms(document.querySelector('main[data-lang="en"]'), 'en');
 
   var start = location.hash === '#en' ? 'en' : (location.hash === '#fr' ? 'fr' : read('lang'));
   setLang(start || 'fr');
