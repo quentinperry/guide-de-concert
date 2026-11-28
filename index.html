@@ -230,7 +230,8 @@ blockquote footer { font-style: normal; font-family: var(--font-ui); font-size: 
   font-family: var(--font-ui); font-size: .7rem; font-weight: 600; letter-spacing: .04em; line-height: 1;
   padding: .32rem .5rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--muted); background: var(--surface);
 }
-.tag.key { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: transparent; }
+.tag.dur { font-variant-numeric: tabular-nums; }
+.tag.key, .tag.dur { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: transparent; }
 .tag.voices { color: var(--ink); }
 .listen b { font-family: var(--font-ui); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--c); margin-right: .4rem; }
 
@@ -376,9 +377,9 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <h2>Trois œuvres, trois siècles de chant</h2>
     <p class="meta">Environ 1 h 45, sans entracte. Jean-Philippe Sarcos ouvre la soirée en présentant les œuvres.</p>
     <ol class="prog">
-      <li><span class="n">I</span><span class="t">Bizet, Symphonie « Roma »</span><span class="d">Premier mouvement, « Une chasse dans la forêt d'Ostie » (1869), pour orchestre seul</span></li>
-      <li><span class="n">II</span><span class="t">Mozart, Grande messe en ut mineur, KV 427</span><span class="d">Pour chœur, quatre solistes et orchestre (1783), dans la version Landon / Nebois</span></li>
-      <li><span class="n">III</span><span class="t">Rameau, La Nuit</span><span class="d">En bis, un chœur participatif : c'est vous qui chantez</span></li>
+      <li><span class="n">I</span><span class="t">Bizet, Symphonie « Roma »</span><span class="d">Premier mouvement, « Une chasse dans la forêt d'Ostie » (1869), pour orchestre seul. Environ 11 minutes.</span></li>
+      <li><span class="n">II</span><span class="t">Mozart, Grande messe en ut mineur, KV 427</span><span class="d">Pour chœur, quatre solistes et orchestre (1783), dans la version Landon / Nebois. Environ 55 minutes.</span></li>
+      <li><span class="n">III</span><span class="t">Rameau, La Nuit</span><span class="d">En bis, un chœur participatif : c'est vous qui chantez. Environ 3 minutes.</span></li>
     </ol>
     <div class="note"><strong>Pendant le concert,</strong> touchez <strong>Mode salle</strong> en haut de l'écran : la page passe en très faible luminosité pour suivre le texte latin sans gêner vos voisins. Pensez aussi à mettre votre téléphone en silencieux.</div>
   </div>
@@ -388,7 +389,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
   <div class="wrap">
     <p class="sec-label">Bizet</p>
     <h2>Une chasse dans la forêt d'Ostie</h2>
-    <p class="meta">Georges Bizet (1838-1875), Symphonie en ut majeur « Roma », premier mouvement</p>
+    <p class="meta">Georges Bizet (1838-1875), Symphonie en ut majeur « Roma », premier mouvement. Environ 11 minutes.</p>
     <p>Bien avant <em>Carmen</em>, Bizet a 19 ans quand il remporte le prix de Rome, en 1857. Le prix lui offre un séjour à la Villa Médicis, et il découvre une Italie qui le marque durablement. La symphonie « Roma » est née de ces souvenirs. Il la reprend et la corrige pendant une dizaine d'années, sans jamais vraiment s'en satisfaire.</p>
     <p>Le premier mouvement peint un paysage : la forêt de pins qui borde la mer près d'Ostie, l'ancien port de Rome. Il s'ouvre dans le calme, avec les cors au premier plan, puis la chasse s'élance et l'orchestre s'anime.</p>
     <p class="listen"><b>À écouter</b>Le contraste entre l'introduction paisible et l'énergie de la course. Les cors, instruments de la chasse par excellence, servent de fil conducteur.</p>
@@ -442,7 +443,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <h3 class="hide-salle">Comment écouter</h3>
     <ul class="tips hide-salle">
       <li><strong>Lire, puis lever les yeux</strong><span>Parcourez le texte d'un mouvement pendant la courte pause qui le précède, puis posez le téléphone. Quelques mots suffisent pour savoir ce qui se chante.</span></li>
-      <li><strong>De l'ombre à la lumière</strong><span>Chaque fiche indique la tonalité. Le mineur assombrit, le majeur éclaire. La messe part de l'ut mineur grave du Kyrie et finit dans l'éclat de l'Osanna, en ut majeur.</span></li>
+      <li><strong>De l'ombre à la lumière</strong><span>Le mineur assombrit, le majeur éclaire. La messe part de l'ut mineur grave du Kyrie et finit dans l'éclat de l'Osanna, en ut majeur.</span></li>
       <li><strong>Suivre une seule voix</strong><span>Dans une fugue, choisissez un pupitre, les basses par exemple, et ne le lâchez pas. Vous entendrez le thème passer de voix en voix.</span></li>
       <li><strong>Regarder la scène</strong><span>Dans les doubles chœurs, cherchez quel groupe chante. Dans les airs, regardez quels instruments dialoguent avec la soliste. Les trombones doublent les voix du chœur, selon l'usage des églises de Salzbourg.</span></li>
       <li><strong>Écouter l'église</strong><span>Laissez le son résonner sous les voûtes après les accords finaux. Ce silence fait partie de l'œuvre.</span></li>
@@ -453,7 +454,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-kyrie" data-nav="Kyrie">
       <header>
         <h3>Kyrie</h3>
-        <div class="tags"><span class="tag key">ut mineur</span><span class="tag">Andante moderato</span><span class="tag voices">Chœur et soprano</span></div>
+        <div class="tags"><span class="tag dur">env. 7 min</span><span class="tag voices">Chœur et soprano</span></div>
       </header>
       <p class="listen"><b>À écouter</b>L'orchestre installe un climat grave, puis le chœur entre avec ses supplications. Au centre, sur « Christe eleison », la musique passe en majeur et la soprano s'élève seule au-dessus du chœur, comme une lumière dans l'obscurité. On pense que Mozart a écrit cette partie pour la voix de Constance.</p>
       <p class="listen"><b>Guettez</b>Les grands écarts de la soprano, qui descend dans le grave puis remonte d'un trait vers l'aigu. Puis le retour du chœur et de l'ut mineur, comme une ombre qui revient.</p>
@@ -470,7 +471,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-gloria" data-nav="Gloria">
       <header>
         <h3>Gloria in excelsis</h3>
-        <div class="tags"><span class="tag key">ut majeur</span><span class="tag">Allegro vivace</span><span class="tag voices">Chœur</span></div>
+        <div class="tags"><span class="tag dur">env. 2 min</span><span class="tag voices">Chœur</span></div>
       </header>
       <p class="listen"><b>À écouter</b>Après le Kyrie, la lumière éclate : trompettes, timbales et chœur. Mozart rend hommage aux grands chœurs de Haendel.</p>
       <p class="listen"><b>Guettez</b>Le changement de climat sur « et in terra pax » : après la gloire céleste, la paix sur la terre se chante plus calmement, sans fanfare.</p>
@@ -485,7 +486,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-laudamus" data-nav="Laudamus">
       <header>
         <h3>Laudamus te</h3>
-        <div class="tags"><span class="tag key">fa majeur</span><span class="tag">Allegro aperto</span><span class="tag voices">Soprano</span></div>
+        <div class="tags"><span class="tag dur">env. 5 min</span><span class="tag voices">Soprano</span></div>
       </header>
       <p class="listen"><b>À écouter</b>Un véritable air d'opéra italien, brillant et joyeux. La soprano enchaîne vocalises et grands sauts, presque comme un instrument.</p>
       <p class="listen"><b>Guettez</b>Les trilles et les longues vocalises sur une seule syllabe. Remarquez où la chanteuse reprend son souffle pour relancer la phrase, et comment l'orchestre lui répond, comme dans un concerto.</p>
@@ -500,7 +501,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-gratias" data-nav="Gratias">
       <header>
         <h3>Gratias</h3>
-        <div class="tags"><span class="tag key">la mineur</span><span class="tag">Adagio</span><span class="tag voices">Chœur à 5 voix</span></div>
+        <div class="tags"><span class="tag dur">env. 1 min</span><span class="tag voices">Chœur à 5 voix</span></div>
       </header>
       <p class="listen"><b>À écouter</b>Un moment très bref et recueilli, aux harmonies tendues. Le chœur se divise en cinq voix, ce qui donne une matière plus dense.</p>
       <p class="listen"><b>Guettez</b>Les dissonances : des notes qui se frottent, puis se résolvent, comme des tensions qui se dénouent. Une minute à peine, mais l'une des pages les plus intenses de la messe.</p>
@@ -514,7 +515,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-domine-deus" data-nav="Domine Deus">
       <header>
         <h3>Domine Deus</h3>
-        <div class="tags"><span class="tag key">ré mineur</span><span class="tag">Allegro moderato</span><span class="tag voices">Deux sopranos</span></div>
+        <div class="tags"><span class="tag dur">env. 3 min</span><span class="tag voices">Deux sopranos</span></div>
       </header>
       <p class="listen"><b>À écouter</b>Les deux sopranos se poursuivent, s'imitent et s'entrelacent. Fermez les yeux et suivez l'une des deux voix : l'autre lui répond sans cesse.</p>
       <p class="listen"><b>Guettez</b>Les moments où les deux voix se rejoignent pour chanter ensemble, en harmonie, avant de se séparer à nouveau. Elles ont la même tessiture, au point qu'il devient difficile de dire laquelle mène.</p>
@@ -531,7 +532,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-qui-tollis" data-nav="Qui tollis">
       <header>
         <h3>Qui tollis</h3>
-        <div class="tags"><span class="tag key">sol mineur</span><span class="tag">Largo</span><span class="tag voices">Double chœur à 8 voix</span></div>
+        <div class="tags"><span class="tag dur">env. 6 min</span><span class="tag voices">Double chœur à 8 voix</span></div>
       </header>
       <p class="listen"><b>À écouter</b>Le sommet dramatique de la messe. Deux chœurs se répondent et s'unissent, portés par des rythmes pointés implacables à l'orchestre, comme une procession écrasante. Notez la répétition obsédante de « miserere nobis ».</p>
       <p class="listen"><b>Guettez</b>La ligne de basse qui descend pas à pas, par demi-tons : un motif baroque traditionnel de la lamentation. Puis les moments où les deux chœurs, après s'être renvoyé les phrases, se fondent en un seul bloc de huit voix.</p>
@@ -547,7 +548,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-quoniam" data-nav="Quoniam">
       <header>
         <h3>Quoniam</h3>
-        <div class="tags"><span class="tag key">mi mineur</span><span class="tag">Allegro</span><span class="tag voices">Deux sopranos et ténor</span></div>
+        <div class="tags"><span class="tag dur">env. 4 min</span><span class="tag voices">Deux sopranos et ténor</span></div>
       </header>
       <p class="listen"><b>À écouter</b>Un trio vif et serré, presque une scène d'ensemble d'opéra. Le ténor fait ici sa première apparition en soliste.</p>
       <p class="listen"><b>Guettez</b>Les entrées en imitation : chaque voix reprend la phrase de la précédente, comme dans une conversation qui s'emballe.</p>
@@ -563,7 +564,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-cum-sancto" data-nav="Cum Sancto">
       <header>
         <h3>Jesu Christe, Cum Sancto Spiritu</h3>
-        <div class="tags"><span class="tag key">ut majeur</span><span class="tag">Adagio, puis Alla breve</span><span class="tag voices">Chœur</span></div>
+        <div class="tags"><span class="tag dur">env. 4 min</span><span class="tag voices">Chœur</span></div>
       </header>
       <p class="listen"><b>À écouter</b>Quelques mesures solennelles, puis une grande fugue : les voix entrent l'une après l'autre sur le même thème, puis se superposent. C'est l'hommage le plus direct de Mozart à Bach. Le Gloria se termine dans l'éclat sur « Amen ».</p>
       <p class="listen"><b>Guettez</b>Le thème de la fugue, chanté d'abord par une seule voix. Essayez de le reconnaître à chaque nouvelle entrée, même quand il se cache au milieu des autres. Vers la fin, les entrées se rapprochent et se chevauchent : la tension monte jusqu'à l'« Amen ».</p>
@@ -579,7 +580,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-credo" data-nav="Credo">
       <header>
         <h3>Credo in unum Deum</h3>
-        <div class="tags"><span class="tag key">ut majeur</span><span class="tag">Allegro maestoso</span><span class="tag voices">Chœur à 5 voix</span></div>
+        <div class="tags"><span class="tag dur">env. 4 min</span><span class="tag voices">Chœur à 5 voix</span></div>
       </header>
       <p class="listen"><b>À écouter</b>Une affirmation de foi énergique et rapide. Le chœur avance d'un bloc, porté par l'élan de l'orchestre.</p>
       <p class="listen"><b>Guettez</b>Le texte défile vite : le chœur proclame plus qu'il ne médite. Ce contraste prépare le moment suspendu qui suit.</p>
@@ -599,7 +600,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-incarnatus" data-nav="Incarnatus">
       <header>
         <h3>Et incarnatus est</h3>
-        <div class="tags"><span class="tag key">fa majeur</span><span class="tag">Andante à 6/8</span><span class="tag voices">Soprano, flûte, hautbois et basson</span></div>
+        <div class="tags"><span class="tag dur">env. 8 min</span><span class="tag voices">Soprano, flûte, hautbois et basson</span></div>
       </header>
       <p class="listen"><b>À écouter</b>Le moment le plus célèbre de la messe, et peut-être le plus tendre. Sur un balancement de berceuse, la soprano chante la naissance du Christ avec trois instruments à vent solistes. Vers la fin, l'orchestre se tait : la voix, la flûte, le hautbois et le basson s'enlacent dans une longue cadence entièrement écrite par Mozart, suspendue dans le temps.</p>
       <p class="listen"><b>Guettez</b>La conversation entre la voix et les trois vents : chacun reprend la mélodie de l'autre, comme quatre solistes à égalité. Pendant la cadence, retenez votre souffle : c'est le moment le plus intime de la soirée.</p>
@@ -615,7 +616,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-sanctus" data-nav="Sanctus">
       <header>
         <h3>Sanctus et Osanna</h3>
-        <div class="tags"><span class="tag key">ut majeur</span><span class="tag">Largo, puis Allegro comodo</span><span class="tag voices">Double chœur à 8 voix</span></div>
+        <div class="tags"><span class="tag dur">env. 3 min</span><span class="tag voices">Double chœur à 8 voix</span></div>
       </header>
       <p class="listen"><b>À écouter</b>Le double chœur revient, majestueux, pour le « Saint, saint, saint ». L'Osanna est une fugue jubilatoire où les deux chœurs se renvoient le thème.</p>
       <p class="listen"><b>Guettez</b>Le thème de l'Osanna qui passe d'un chœur à l'autre. Sous les voûtes, le son semble venir de plusieurs endroits à la fois, comme à Venise.</p>
@@ -631,7 +632,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-benedictus" data-nav="Benedictus">
       <header>
         <h3>Benedictus et Osanna</h3>
-        <div class="tags"><span class="tag key">la mineur</span><span class="tag">Allegro comodo</span><span class="tag voices">Solistes et double chœur</span></div>
+        <div class="tags"><span class="tag dur">env. 5 min</span><span class="tag voices">Solistes et double chœur</span></div>
       </header>
       <p class="listen"><b>À écouter</b>Les quatre solistes chantent enfin ensemble. Dans la partition de Mozart, c'est la seule intervention de la basse soliste de toute la messe ! Puis le double chœur reprend l'Osanna et conclut l'œuvre dans la joie.</p>
       <p class="listen"><b>Guettez</b>Le Benedictus est en la mineur, plus inquiet qu'on ne l'attendrait pour une bénédiction. Le retour de l'Osanna referme la messe en ut majeur, loin de l'ombre du Kyrie : de l'obscurité à la lumière, c'est le parcours de toute l'œuvre. C'est le moment d'applaudir.</p>
@@ -642,7 +643,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
         </div>
       </details>
     </article>
-    <p class="meta hide-salle">Les tonalités, les tempos et la répartition des voix sont ceux de la partition de Mozart. La version jouée ce soir, celle de Landon et Nebois, peut s'en écarter sur certains détails.</p>
+    <p class="meta hide-salle">Les durées sont indicatives et varient d'une interprétation à l'autre. La répartition des voix suit la partition de Mozart. La version jouée ce soir, celle de Landon et Nebois, peut s'en écarter sur certains détails.</p>
   </div>
 </section>
 
@@ -732,9 +733,9 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <h2>Three works, three centuries of song</h2>
     <p class="meta">About 1 h 45, no interval. Jean-Philippe Sarcos opens the evening by introducing the works.</p>
     <ol class="prog">
-      <li><span class="n">I</span><span class="t">Bizet, “Roma” Symphony</span><span class="d">First movement, “A Hunt in the Forest of Ostia” (1869), for orchestra alone</span></li>
-      <li><span class="n">II</span><span class="t">Mozart, Great Mass in C minor, K. 427</span><span class="d">For choir, four soloists and orchestra (1783), in the Landon / Nebois version</span></li>
-      <li><span class="n">III</span><span class="t">Rameau, La Nuit</span><span class="d">As an encore, a sing-along: this one is yours</span></li>
+      <li><span class="n">I</span><span class="t">Bizet, “Roma” Symphony</span><span class="d">First movement, “A Hunt in the Forest of Ostia” (1869), for orchestra alone. About 11 minutes.</span></li>
+      <li><span class="n">II</span><span class="t">Mozart, Great Mass in C minor, K. 427</span><span class="d">For choir, four soloists and orchestra (1783), in the Landon / Nebois version. About 55 minutes.</span></li>
+      <li><span class="n">III</span><span class="t">Rameau, La Nuit</span><span class="d">As an encore, a sing-along: this one is yours. About 3 minutes.</span></li>
     </ol>
     <div class="note"><strong>During the concert,</strong> tap <strong>Concert mode</strong> at the top of the screen. The page dims right down so you can follow the Latin text without disturbing your neighbours. Please also switch your phone to silent.</div>
   </div>
@@ -744,7 +745,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
   <div class="wrap">
     <p class="sec-label">Bizet</p>
     <h2>A hunt in the forest of Ostia</h2>
-    <p class="meta">Georges Bizet (1838-1875), Symphony in C major “Roma”, first movement</p>
+    <p class="meta">Georges Bizet (1838-1875), Symphony in C major “Roma”, first movement. About 11 minutes.</p>
     <p>Long before <em>Carmen</em>, Bizet won the Prix de Rome at 19, in 1857. The prize sent him to the Villa Medici, and Italy left a lasting mark on him. The “Roma” Symphony grew out of those memories. He kept reworking it for about ten years without ever being fully satisfied.</p>
     <p>The first movement paints a landscape: the pine forest along the sea near Ostia, the ancient port of Rome. It opens calmly, with the horns in the foreground, then the hunt sets off and the orchestra comes alive.</p>
     <p class="listen"><b>Listen for</b>The contrast between the peaceful introduction and the energy of the chase. The horns, the hunting instrument above all others, run through the whole movement.</p>
@@ -798,7 +799,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <h3 class="hide-salle">How to listen</h3>
     <ul class="tips hide-salle">
       <li><strong>Read, then look up</strong><span>Skim the text of a movement during the short pause before it, then put your phone down. A few words are enough to know what is being sung.</span></li>
-      <li><strong>From shadow to light</strong><span>Each card gives the key. Minor darkens, major brightens. The Mass starts in the grave C minor of the Kyrie and ends in the blaze of the Osanna, in C major.</span></li>
+      <li><strong>From shadow to light</strong><span>Minor darkens, major brightens. The Mass starts in the grave C minor of the Kyrie and ends in the blaze of the Osanna, in C major.</span></li>
       <li><strong>Follow one voice</strong><span>In a fugue, pick a section, the basses for example, and stay with it. You will hear the theme pass from voice to voice.</span></li>
       <li><strong>Watch the stage</strong><span>In the double choruses, look for which group is singing. In the arias, watch which instruments converse with the soloist. The trombones double the choir's voices, as was the custom in Salzburg's churches.</span></li>
       <li><strong>Listen to the church</strong><span>Let the sound ring under the vaults after the final chords. That silence is part of the work.</span></li>
@@ -809,7 +810,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-kyrie-en" data-nav="Kyrie">
       <header>
         <h3>Kyrie</h3>
-        <div class="tags"><span class="tag key">C minor</span><span class="tag">Andante moderato</span><span class="tag voices">Choir and soprano</span></div>
+        <div class="tags"><span class="tag dur">about 7 min</span><span class="tag voices">Choir and soprano</span></div>
       </header>
       <p class="listen"><b>Listen for</b>The orchestra sets a grave mood, then the choir enters with its pleas. At the centre, on “Christe eleison”, the music turns to major and the soprano rises alone above the choir, like a light in the dark. Mozart is thought to have written this part for Constanze's voice.</p>
       <p class="listen"><b>Watch out for</b>The soprano's wide leaps, dipping low and then soaring straight up. Then the return of the choir and of C minor, like a shadow coming back.</p>
@@ -826,7 +827,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-gloria-en" data-nav="Gloria">
       <header>
         <h3>Gloria in excelsis</h3>
-        <div class="tags"><span class="tag key">C major</span><span class="tag">Allegro vivace</span><span class="tag voices">Choir</span></div>
+        <div class="tags"><span class="tag dur">about 2 min</span><span class="tag voices">Choir</span></div>
       </header>
       <p class="listen"><b>Listen for</b>After the Kyrie, light bursts out: trumpets, timpani and choir. Mozart pays tribute to Handel's great choruses.</p>
       <p class="listen"><b>Watch out for</b>The change of mood on “et in terra pax”: after the glory of heaven, peace on earth is sung more calmly, without fanfare.</p>
@@ -841,7 +842,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-laudamus-en" data-nav="Laudamus">
       <header>
         <h3>Laudamus te</h3>
-        <div class="tags"><span class="tag key">F major</span><span class="tag">Allegro aperto</span><span class="tag voices">Soprano</span></div>
+        <div class="tags"><span class="tag dur">about 5 min</span><span class="tag voices">Soprano</span></div>
       </header>
       <p class="listen"><b>Listen for</b>A true Italian opera aria, brilliant and joyful. The soprano strings together runs and wide leaps, almost like an instrument.</p>
       <p class="listen"><b>Watch out for</b>The trills and long runs on a single syllable. Notice where the singer breathes to relaunch the phrase, and how the orchestra answers her, as in a concerto.</p>
@@ -856,7 +857,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-gratias-en" data-nav="Gratias">
       <header>
         <h3>Gratias</h3>
-        <div class="tags"><span class="tag key">A minor</span><span class="tag">Adagio</span><span class="tag voices">Five-part choir</span></div>
+        <div class="tags"><span class="tag dur">about 1 min</span><span class="tag voices">Five-part choir</span></div>
       </header>
       <p class="listen"><b>Listen for</b>A very short, inward moment with tense harmonies. The choir divides into five parts, giving a denser texture.</p>
       <p class="listen"><b>Watch out for</b>The dissonances: notes that rub against each other and then resolve, like knots coming undone. Barely a minute long, yet one of the most intense pages of the Mass.</p>
@@ -870,7 +871,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-domine-deus-en" data-nav="Domine Deus">
       <header>
         <h3>Domine Deus</h3>
-        <div class="tags"><span class="tag key">D minor</span><span class="tag">Allegro moderato</span><span class="tag voices">Two sopranos</span></div>
+        <div class="tags"><span class="tag dur">about 3 min</span><span class="tag voices">Two sopranos</span></div>
       </header>
       <p class="listen"><b>Listen for</b>The two sopranos chase, imitate and intertwine with each other. Close your eyes and follow one of the voices: the other keeps answering it.</p>
       <p class="listen"><b>Watch out for</b>The moments when the two voices come together in harmony, before parting again. They share the same range, so it becomes hard to tell which one is leading.</p>
@@ -887,7 +888,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-qui-tollis-en" data-nav="Qui tollis">
       <header>
         <h3>Qui tollis</h3>
-        <div class="tags"><span class="tag key">G minor</span><span class="tag">Largo</span><span class="tag voices">Eight-part double choir</span></div>
+        <div class="tags"><span class="tag dur">about 6 min</span><span class="tag voices">Eight-part double choir</span></div>
       </header>
       <p class="listen"><b>Listen for</b>The dramatic summit of the Mass. Two choirs answer each other and unite, carried by relentless dotted rhythms in the orchestra, like a crushing procession. Notice the obsessive repetition of “miserere nobis”.</p>
       <p class="listen"><b>Watch out for</b>The bass line stepping down by semitones: a traditional Baroque figure of lament. Then the moments when the two choirs, after trading phrases, merge into a single block of eight voices.</p>
@@ -903,7 +904,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-quoniam-en" data-nav="Quoniam">
       <header>
         <h3>Quoniam</h3>
-        <div class="tags"><span class="tag key">E minor</span><span class="tag">Allegro</span><span class="tag voices">Two sopranos and tenor</span></div>
+        <div class="tags"><span class="tag dur">about 4 min</span><span class="tag voices">Two sopranos and tenor</span></div>
       </header>
       <p class="listen"><b>Listen for</b>A lively, closely knit trio, almost an opera ensemble scene. The tenor makes his first solo appearance here.</p>
       <p class="listen"><b>Watch out for</b>The imitative entries: each voice takes up the phrase of the one before, like a conversation picking up speed.</p>
@@ -919,7 +920,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-cum-sancto-en" data-nav="Cum Sancto">
       <header>
         <h3>Jesu Christe, Cum Sancto Spiritu</h3>
-        <div class="tags"><span class="tag key">C major</span><span class="tag">Adagio, then Alla breve</span><span class="tag voices">Choir</span></div>
+        <div class="tags"><span class="tag dur">about 4 min</span><span class="tag voices">Choir</span></div>
       </header>
       <p class="listen"><b>Listen for</b>A few solemn bars, then a great fugue: the voices enter one after another on the same theme, then pile up. This is Mozart's most direct tribute to Bach. The Gloria ends in splendour on “Amen”.</p>
       <p class="listen"><b>Watch out for</b>The fugue theme, first sung by a single voice. Try to recognise it at each new entry, even when it hides among the others. Towards the end the entries come closer and overlap: the tension builds up to the “Amen”.</p>
@@ -935,7 +936,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-credo-en" data-nav="Credo">
       <header>
         <h3>Credo in unum Deum</h3>
-        <div class="tags"><span class="tag key">C major</span><span class="tag">Allegro maestoso</span><span class="tag voices">Five-part choir</span></div>
+        <div class="tags"><span class="tag dur">about 4 min</span><span class="tag voices">Five-part choir</span></div>
       </header>
       <p class="listen"><b>Listen for</b>An energetic, fast-moving statement of faith. The choir advances as one block, driven by the momentum of the orchestra.</p>
       <p class="listen"><b>Watch out for</b>How fast the text goes by: the choir proclaims rather than meditates. The contrast sets up the suspended moment that follows.</p>
@@ -955,7 +956,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-incarnatus-en" data-nav="Incarnatus">
       <header>
         <h3>Et incarnatus est</h3>
-        <div class="tags"><span class="tag key">F major</span><span class="tag">Andante in 6/8</span><span class="tag voices">Soprano, flute, oboe and bassoon</span></div>
+        <div class="tags"><span class="tag dur">about 8 min</span><span class="tag voices">Soprano, flute, oboe and bassoon</span></div>
       </header>
       <p class="listen"><b>Listen for</b>The most famous moment of the Mass, and perhaps the most tender. Over a lullaby-like sway, the soprano sings of the birth of Christ with three solo wind instruments. Near the end the orchestra falls silent: voice, flute, oboe and bassoon intertwine in a long cadenza written out in full by Mozart, suspended in time.</p>
       <p class="listen"><b>Watch out for</b>The conversation between the voice and the three winds: each takes up the other's melody, like four equal soloists. Hold your breath during the cadenza: it is the most intimate moment of the evening.</p>
@@ -971,7 +972,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-sanctus-en" data-nav="Sanctus">
       <header>
         <h3>Sanctus and Osanna</h3>
-        <div class="tags"><span class="tag key">C major</span><span class="tag">Largo, then Allegro comodo</span><span class="tag voices">Eight-part double choir</span></div>
+        <div class="tags"><span class="tag dur">about 3 min</span><span class="tag voices">Eight-part double choir</span></div>
       </header>
       <p class="listen"><b>Listen for</b>The double choir returns, majestic, for the “Holy, holy, holy”. The Osanna is a jubilant fugue in which the two choirs toss the theme back and forth.</p>
       <p class="listen"><b>Watch out for</b>The Osanna theme passing from one choir to the other. Under the vaults, the sound seems to come from several places at once, as in Venice.</p>
@@ -987,7 +988,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <article class="mvt" id="m-benedictus-en" data-nav="Benedictus">
       <header>
         <h3>Benedictus and Osanna</h3>
-        <div class="tags"><span class="tag key">A minor</span><span class="tag">Allegro comodo</span><span class="tag voices">Soloists and double choir</span></div>
+        <div class="tags"><span class="tag dur">about 5 min</span><span class="tag voices">Soloists and double choir</span></div>
       </header>
       <p class="listen"><b>Listen for</b>The four soloists finally sing together. In Mozart's score, this is the bass soloist's only appearance in the whole Mass! Then the double choir takes up the Osanna again and ends the work in joy.</p>
       <p class="listen"><b>Watch out for</b>The Benedictus is in A minor, more anxious than you might expect for a blessing. The return of the Osanna closes the Mass in C major, far from the shadow of the Kyrie: from darkness to light, the journey of the whole work. Now is the time to applaud.</p>
@@ -998,7 +999,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
         </div>
       </details>
     </article>
-    <p class="meta hide-salle">Keys, tempos and the distribution of voices follow Mozart's score. Tonight's version, by Landon and Nebois, may differ in some details.</p>
+    <p class="meta hide-salle">Durations are approximate and vary from one performance to another. The distribution of voices follows Mozart's score. Tonight's version, by Landon and Nebois, may differ in some details.</p>
   </div>
 </section>
 
