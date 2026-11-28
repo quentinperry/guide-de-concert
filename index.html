@@ -301,10 +301,11 @@ footer.end details[open] summary { margin-bottom: .75rem; }
 :root[data-salle] .hide-salle { display: none; }
 [hidden] { display: none !important; }
 
-/* Paroles résumées (Rutter, Rameau) */
-.lyrics { list-style: none; margin: .6rem 0 0; padding: .9rem 1rem; display: grid; gap: .55rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; }
-.lyrics b { font-family: var(--font-ui); font-size: .8rem; letter-spacing: .04em; color: var(--c); }
+/* Paroles (Rutter, Rameau) */
 .lyrics-note { margin-top: .55rem; font-family: var(--font-ui); font-size: .82rem; color: var(--muted); }
+
+.poem { margin-top: .6rem; padding: .9rem 1rem; display: grid; gap: .9rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; font-style: italic; }
+.bi.lyr .st { margin-top: .9rem; }
 
 /* Mots du lexique : soulignés dans le texte, bulle au survol, au focus ou au toucher */
 .term {
@@ -680,11 +681,14 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <p class="hide-salle">John Rutter est un compositeur et chef de chœur anglais. Ses chants de Noël sont parmi les plus chantés au monde, des églises anglaises aux chorales de tous les pays. Il a aussi écrit les paroles anglaises d'<i>Angels' Carol</i>, qui raconte comment les anges annoncent la naissance du Christ.</p>
     <p class="listen"><b>À écouter</b>Une mélodie légère et lumineuse, qui revient à chaque couplet. Après l'ampleur de Mozart, le chœur change de couleur : place à la douceur d'un chant de Noël.</p>
     <p class="listen"><b>Guettez</b>Le refrain « Gloria in excelsis Deo ». Ce sont les mots mêmes du Gloria de la messe de Mozart, ceux que chantent les anges dans l'Évangile. Deux siècles séparent les deux œuvres, mais le chœur chante la même louange.</p>
-    <details class="text"><summary>Texte et traduction</summary>
-      <div class="bi">
-        <p class="la">Gloria in excelsis Deo.</p><p class="fr">Gloire à Dieu au plus haut des cieux.</p>
+    <details class="text"><summary>Paroles et traduction</summary>
+      <div class="bi lyr">
+        <p class="la">Have you heard the sound of the angel voices<br>Ringing out so sweetly, ringing out so clear?<br>Have you seen the star shining out so brightly<br>As a sign from God that Christ the Lord is here?<br>Have you heard the news that they bring from heaven<br>To the humble shepherds who have waited long?<br>Gloria in excelsis Deo! Gloria in excelsis Deo!<br>Hear the angels sing their joyful song</p><p class="fr">Avez-vous entendu la voix des anges<br>Résonner si douce, résonner si claire ?<br>Avez-vous vu l'étoile briller si fort,<br>Signe de Dieu que le Christ Seigneur est là ?<br>Avez-vous entendu la nouvelle qu'ils apportent du ciel<br>Aux humbles bergers qui ont longtemps attendu ?<br>Gloire à Dieu au plus haut des cieux !<br>Écoutez les anges chanter leur chant de joie.</p>
+        <p class="la st">He is come in peace in the winter's stillness<br>Like a gentle snowfall in the gentle night<br>He is come in joy, like the sun at morning<br>Filling all the world with radiance and with light<br>He's come in love as the child of Mary<br>In a simple stable, we have seen his birth<br>Gloria in excelsis Deo! Gloria in excelsis Deo!<br>Hear the angels singing 'Peace on earth'</p><p class="fr st">Il est venu en paix, dans le silence de l'hiver,<br>Comme une neige légère dans la douce nuit.<br>Il est venu dans la joie, comme le soleil du matin<br>Qui emplit le monde entier d'éclat et de lumière.<br>Il est venu par amour, enfant de Marie ;<br>Dans une simple étable, nous l'avons vu naître.<br>Gloire à Dieu au plus haut des cieux !<br>Écoutez les anges chanter « Paix sur la terre ».</p>
+        <p class="la st">He will bring new light to a world in darkness<br>Like a bright star shining in the skies above<br>He will bring new hope to the waiting nations<br>When he comes to reign in purity and love<br>Let the earth rejoice at the Saviour's coming<br>Let the heavens answer with a joyful morn<br>Gloria in excelsis Deo! Gloria in excelsis Deo!<br>Hear the angels singing, “Christ is born”</p><p class="fr st">Il apportera une lumière nouvelle au monde dans les ténèbres,<br>Comme une étoile qui brille là-haut dans le ciel.<br>Il apportera un espoir nouveau aux peuples qui l'attendent<br>Quand il viendra régner dans la pureté et l'amour.<br>Que la terre se réjouisse de la venue du Sauveur,<br>Que les cieux répondent par un matin de joie.<br>Gloire à Dieu au plus haut des cieux !<br>Écoutez les anges chanter « Le Christ est né ».</p>
+        <p class="la st">Hear the angels singing, “Christ is born”</p><p class="fr st">Écoutez les anges chanter « Le Christ est né ».</p>
       </div>
-      <p class="lyrics-note">Les couplets, en anglais, décrivent les voix des anges qui résonnent, douces et claires, pour annoncer la naissance du Christ. Chacun se referme sur ce refrain latin, repris par tout le chœur.</p>
+      <p class="lyrics-note">Paroles de John Rutter. Traduction libre. Le refrain latin reprend les mots du Gloria de la messe.</p>
     </details>
   </div>
 </section>
@@ -696,13 +700,12 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <p class="meta">Jean-Philippe Rameau (1683-1764), <i>La Nuit</i>, arrangée par J. Noyon pour chœur à quatre voix mixtes</p>
     <p class="hide-salle">Vous avez peut-être cette mélodie en tête sans le savoir : c'est le chant que Clément Mathieu fait répéter à ses élèves dans le film <em>Les Choristes</em> (2004). À l'origine, la musique vient d'un chœur d'<em>Hippolyte et Aricie</em>, le premier opéra de Rameau, créé en 1733. J. Noyon l'a arrangée bien plus tard pour chœur à quatre voix, sur des paroles françaises.</p>
     <p>Jean-Philippe Sarcos devient votre chef de chœur, avec le chœur et l'orchestre de l'Académie à vos côtés. Alors, serez-vous plutôt Morhange, Pépinot… ou pupitre ?</p>
-    <details class="text"><summary>Ce que disent les paroles</summary>
-      <ol class="lyrics">
-        <li><b>Première strophe.</b> On appelle la Nuit : « Ô Nuit ! » Qu'elle apporte à la Terre le calme et le mystère. L'ombre qui l'accompagne est douce, ses voix chantent l'espérance, et son pouvoir change tout en rêve heureux.</li>
-        <li><b>Deuxième strophe.</b> On lui demande de laisser encore ce calme à la Terre, puis viennent deux questions : existe-t-il une beauté aussi belle que le rêve, une vérité plus douce que l'espérance ?</li>
-        <li><b>Fin.</b> L'appel « Ô Nuit ! » revient une dernière fois, avec l'enchantement du début.</li>
-      </ol>
-      <p class="lyrics-note">Les paroles complètes figurent sous la mélodie, dans la partition.</p>
+    <details class="text"><summary>Paroles</summary>
+      <div class="poem">
+        <p>Ô Nuit ! Viens apporter à la terre<br>Le calme enchantement de ton mystère.<br>L'ombre qui t'escorte est si douce,<br>Si doux est le concert de tes voix chantant l'espérance,<br>Si grand est ton pouvoir transformant tout en rêve heureux.</p>
+        <p>Ô Nuit ! Ô laisse encore à la terre<br>Le calme enchantement de ton mystère.<br>L'ombre qui t'escorte est si douce,<br>Est-il une beauté aussi belle que le rêve ?<br>Est-il de vérité plus douce que l'espérance ?</p>
+      </div>
+      <p class="lyrics-note">Paroles françaises de l'arrangement de J. Noyon, telles qu'elles figurent dans la partition.</p>
     </details>
     <div class="note">
       <ul class="plain">
@@ -1062,11 +1065,14 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <p class="hide-salle">John Rutter is an English composer and choral conductor. His Christmas carols are among the most widely sung in the world, from English churches to choirs in every country. He also wrote the words of <i>Angels' Carol</i>, which tells how the angels announce the birth of Christ.</p>
     <p class="listen"><b>Listen for</b>A light, luminous tune that returns in each verse. After the breadth of Mozart, the choir changes colour: now for the gentleness of a Christmas carol.</p>
     <p class="listen"><b>Watch out for</b>The refrain “Gloria in excelsis Deo”. These are the very words of the Gloria in Mozart's Mass, the words the angels sing in the Gospel. Two centuries separate the two works, yet the choir sings the same praise.</p>
-    <details class="text"><summary>Text and translation</summary>
-      <div class="bi">
-        <p class="la">Gloria in excelsis Deo.</p><p class="fr">Glory to God in the highest.</p>
+    <details class="text"><summary>Words</summary>
+      <div class="poem">
+        <p>Have you heard the sound of the angel voices<br>Ringing out so sweetly, ringing out so clear?<br>Have you seen the star shining out so brightly<br>As a sign from God that Christ the Lord is here?<br>Have you heard the news that they bring from heaven<br>To the humble shepherds who have waited long?<br>Gloria in excelsis Deo! Gloria in excelsis Deo!<br>Hear the angels sing their joyful song</p>
+        <p>He is come in peace in the winter's stillness<br>Like a gentle snowfall in the gentle night<br>He is come in joy, like the sun at morning<br>Filling all the world with radiance and with light<br>He's come in love as the child of Mary<br>In a simple stable, we have seen his birth<br>Gloria in excelsis Deo! Gloria in excelsis Deo!<br>Hear the angels singing 'Peace on earth'</p>
+        <p>He will bring new light to a world in darkness<br>Like a bright star shining in the skies above<br>He will bring new hope to the waiting nations<br>When he comes to reign in purity and love<br>Let the earth rejoice at the Saviour's coming<br>Let the heavens answer with a joyful morn<br>Gloria in excelsis Deo! Gloria in excelsis Deo!<br>Hear the angels singing, “Christ is born”</p>
+        <p>Hear the angels singing, “Christ is born”</p>
       </div>
-      <p class="lyrics-note">The verses, in English, describe the voices of the angels ringing out, sweet and clear, to announce the birth of Christ. Each verse closes on this Latin refrain, taken up by the whole choir.</p>
+      <p class="lyrics-note">Words by John Rutter. The Latin refrain, “Gloria in excelsis Deo”, means “Glory to God in the highest”, the opening words of the Gloria in the Mass.</p>
     </details>
   </div>
 </section>
@@ -1078,13 +1084,12 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <p class="meta">Jean-Philippe Rameau (1683-1764), <i>La Nuit</i>, arranged by J. Noyon for four-part mixed choir</p>
     <p class="hide-salle">You may know this tune without realising it: it is the song Clément Mathieu rehearses with his pupils in the film <em>Les Choristes</em> (<em>The Chorus</em>, 2004). The music comes from a chorus in <em>Hippolyte et Aricie</em>, Rameau's first opera, premiered in 1733. Much later J. Noyon arranged it for four-part choir, with new French words.</p>
     <p>Jean-Philippe Sarcos becomes your choirmaster, with the Académie's choir and orchestra by your side. So, will you be Morhange, Pépinot… or the music stand?</p>
-    <details class="text"><summary>What the words say</summary>
-      <ol class="lyrics">
-        <li><b>First verse.</b> The singers call on the Night: “Ô Nuit!” (“O Night!”). May it bring the Earth the calm and mystery it holds. The shadow that comes with it is gentle, its voices sing of hope, and its power turns everything into a happy dream.</li>
-        <li><b>Second verse.</b> They ask the Night to leave this calm on Earth a little longer, then ask two questions: is there any beauty as fair as a dream, any truth sweeter than hope?</li>
-        <li><b>Ending.</b> The call “Ô Nuit!” returns one last time, with the enchantment of the opening.</li>
-      </ol>
-      <p class="lyrics-note">The full French words are printed under the tune in the score.</p>
+    <details class="text"><summary>Words and translation</summary>
+      <div class="bi lyr">
+        <p class="la">Ô Nuit ! Viens apporter à la terre<br>Le calme enchantement de ton mystère.<br>L'ombre qui t'escorte est si douce,<br>Si doux est le concert de tes voix chantant l'espérance,<br>Si grand est ton pouvoir transformant tout en rêve heureux.</p><p class="fr">O Night! Come and bring to the earth<br>The calm enchantment of your mystery.<br>The shadow that escorts you is so gentle,<br>So sweet is the concert of your voices singing of hope,<br>So great is your power, turning everything into a happy dream.</p>
+        <p class="la st">Ô Nuit ! Ô laisse encore à la terre<br>Le calme enchantement de ton mystère.<br>L'ombre qui t'escorte est si douce,<br>Est-il une beauté aussi belle que le rêve ?<br>Est-il de vérité plus douce que l'espérance ?</p><p class="fr st">O Night! Oh, leave a little longer to the earth<br>The calm enchantment of your mystery.<br>The shadow that escorts you is so gentle.<br>Is there a beauty as lovely as the dream?<br>Is there a truth sweeter than hope?</p>
+      </div>
+      <p class="lyrics-note">French words from J. Noyon's arrangement, as printed in the score. Free translation.</p>
     </details>
     <div class="note">
       <ul class="plain">
@@ -1366,7 +1371,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
           'Fugue': /\b[Ff]ugues?\b/, 'Aria': /\b[Aa]rias?\b/, 'Run (vocalise)': /\bruns\b/, 'Cadenza': /\b[Cc]adenzas?\b/,
           'Dotted rhythm': /\b[Dd]otted rhythms?\b/, 'Tutti': /\b[Tt]utti\b/ }
   };
-  var SKIP = 'h1, h2, h3, a, .tag, .sec-label, .where, .bi, .prog .t, .part-title, summary, .lex, button, .term';
+  var SKIP = 'h1, h2, h3, a, .tag, .sec-label, .where, .bi, .poem, .prog .t, .part-title, summary, .lex, button, .term';
   var bubble = document.createElement('div');
   bubble.className = 'bubble'; bubble.id = 'bubble'; bubble.setAttribute('role', 'tooltip');
   document.body.appendChild(bubble);
