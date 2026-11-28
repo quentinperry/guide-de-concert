@@ -294,6 +294,11 @@ footer.end details[open] summary { margin-bottom: .75rem; }
 :root[data-salle] .hide-salle { display: none; }
 [hidden] { display: none !important; }
 
+/* Paroles résumées (Rutter, Rameau) */
+.lyrics { list-style: none; margin: .6rem 0 0; padding: .9rem 1rem; display: grid; gap: .55rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; }
+.lyrics b { font-family: var(--font-ui); font-size: .8rem; letter-spacing: .04em; color: var(--c); }
+.lyrics-note { margin-top: .55rem; font-family: var(--font-ui); font-size: .82rem; color: var(--muted); }
+
 /* Mots du lexique : soulignés dans le texte, bulle au survol, au focus ou au toucher */
 .term {
   cursor: help; text-decoration: underline dotted; text-decoration-color: var(--gold);
@@ -668,6 +673,12 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <p class="hide-salle">John Rutter est un compositeur et chef de chœur anglais. Ses chants de Noël sont parmi les plus chantés au monde, des églises anglaises aux chorales de tous les pays. Il a aussi écrit les paroles anglaises d'<i>Angels' Carol</i>, qui raconte comment les anges annoncent la naissance du Christ.</p>
     <p class="listen"><b>À écouter</b>Une mélodie légère et lumineuse, qui revient à chaque couplet. Après l'ampleur de Mozart, le chœur change de couleur : place à la douceur d'un chant de Noël.</p>
     <p class="listen"><b>Guettez</b>Le refrain « Gloria in excelsis Deo ». Ce sont les mots mêmes du Gloria de la messe de Mozart, ceux que chantent les anges dans l'Évangile. Deux siècles séparent les deux œuvres, mais le chœur chante la même louange.</p>
+    <details class="text"><summary>Texte et traduction</summary>
+      <div class="bi">
+        <p class="la">Gloria in excelsis Deo.</p><p class="fr">Gloire à Dieu au plus haut des cieux.</p>
+      </div>
+      <p class="lyrics-note">Les couplets, en anglais, décrivent les voix des anges qui résonnent, douces et claires, pour annoncer la naissance du Christ. Chacun se referme sur ce refrain latin, repris par tout le chœur.</p>
+    </details>
   </div>
 </section>
 
@@ -678,6 +689,14 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <p class="meta">Jean-Philippe Rameau (1683-1764), <i>La Nuit</i>, arrangée par J. Noyon pour chœur à quatre voix mixtes</p>
     <p class="hide-salle">Vous avez peut-être cette mélodie en tête sans le savoir : c'est le chant que Clément Mathieu fait répéter à ses élèves dans le film <em>Les Choristes</em> (2004). À l'origine, la musique vient d'un chœur d'<em>Hippolyte et Aricie</em>, le premier opéra de Rameau, créé en 1733. J. Noyon l'a arrangée bien plus tard pour chœur à quatre voix, sur des paroles françaises.</p>
     <p>Jean-Philippe Sarcos devient votre chef de chœur, avec le chœur et l'orchestre de l'Académie à vos côtés. Alors, serez-vous plutôt Morhange, Pépinot… ou pupitre ?</p>
+    <details class="text"><summary>Ce que disent les paroles</summary>
+      <ol class="lyrics">
+        <li><b>Première strophe.</b> On appelle la Nuit : « Ô Nuit ! » Qu'elle apporte à la Terre le calme et le mystère. L'ombre qui l'accompagne est douce, ses voix chantent l'espérance, et son pouvoir change tout en rêve heureux.</li>
+        <li><b>Deuxième strophe.</b> On lui demande de laisser encore ce calme à la Terre, puis viennent deux questions : existe-t-il une beauté aussi belle que le rêve, une vérité plus douce que l'espérance ?</li>
+        <li><b>Fin.</b> L'appel « Ô Nuit ! » revient une dernière fois, avec l'enchantement du début.</li>
+      </ol>
+      <p class="lyrics-note">Les paroles complètes figurent sous la mélodie, dans la partition.</p>
+    </details>
     <div class="note">
       <ul class="plain">
         <li>Ouvrez la <a href="rameau-la-nuit-partition.pdf" target="_blank" rel="noopener">partition de <em>La Nuit</em> (PDF, 3 pages)</a>. Tout le public chante la mélodie principale, sur la ligne du haut marquée « Soprano ». Le chœur de l'Académie se charge des autres voix.</li>
@@ -1036,6 +1055,12 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <p class="hide-salle">John Rutter is an English composer and choral conductor. His Christmas carols are among the most widely sung in the world, from English churches to choirs in every country. He also wrote the words of <i>Angels' Carol</i>, which tells how the angels announce the birth of Christ.</p>
     <p class="listen"><b>Listen for</b>A light, luminous tune that returns in each verse. After the breadth of Mozart, the choir changes colour: now for the gentleness of a Christmas carol.</p>
     <p class="listen"><b>Watch out for</b>The refrain “Gloria in excelsis Deo”. These are the very words of the Gloria in Mozart's Mass, the words the angels sing in the Gospel. Two centuries separate the two works, yet the choir sings the same praise.</p>
+    <details class="text"><summary>Text and translation</summary>
+      <div class="bi">
+        <p class="la">Gloria in excelsis Deo.</p><p class="fr">Glory to God in the highest.</p>
+      </div>
+      <p class="lyrics-note">The verses, in English, describe the voices of the angels ringing out, sweet and clear, to announce the birth of Christ. Each verse closes on this Latin refrain, taken up by the whole choir.</p>
+    </details>
   </div>
 </section>
 
@@ -1046,6 +1071,14 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <p class="meta">Jean-Philippe Rameau (1683-1764), <i>La Nuit</i>, arranged by J. Noyon for four-part mixed choir</p>
     <p class="hide-salle">You may know this tune without realising it: it is the song Clément Mathieu rehearses with his pupils in the film <em>Les Choristes</em> (<em>The Chorus</em>, 2004). The music comes from a chorus in <em>Hippolyte et Aricie</em>, Rameau's first opera, premiered in 1733. Much later J. Noyon arranged it for four-part choir, with new French words.</p>
     <p>Jean-Philippe Sarcos becomes your choirmaster, with the Académie's choir and orchestra by your side. So, will you be Morhange, Pépinot… or the music stand?</p>
+    <details class="text"><summary>What the words say</summary>
+      <ol class="lyrics">
+        <li><b>First verse.</b> The singers call on the Night: “Ô Nuit!” (“O Night!”). May it bring the Earth the calm and mystery it holds. The shadow that comes with it is gentle, its voices sing of hope, and its power turns everything into a happy dream.</li>
+        <li><b>Second verse.</b> They ask the Night to leave this calm on Earth a little longer, then ask two questions: is there any beauty as fair as a dream, any truth sweeter than hope?</li>
+        <li><b>Ending.</b> The call “Ô Nuit!” returns one last time, with the enchantment of the opening.</li>
+      </ol>
+      <p class="lyrics-note">The full French words are printed under the tune in the score.</p>
+    </details>
     <div class="note">
       <ul class="plain">
         <li>Open the <a href="rameau-la-nuit-partition.pdf" target="_blank" rel="noopener">score of <em>La Nuit</em> (PDF, 3 pages)</a>. The whole audience sings the main tune, on the top line marked “Soprano”. The Académie's choir takes care of the other parts.</li>
