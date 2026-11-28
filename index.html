@@ -103,30 +103,81 @@ body::before {
 }
 .bar {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  background: var(--bg);
   border-block: 1px solid var(--rule);
 }
-.bar .wrap { display: flex; align-items: center; gap: .75rem; padding-block: .5rem; }
-.bar nav { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.bar nav::-webkit-scrollbar { display: none; }
-.bar ul { display: flex; gap: .15rem; list-style: none; margin: 0; padding: 0; white-space: nowrap; }
-.bar nav a {
-  display: block; padding: .4rem .55rem; border-radius: 999px;
-  font-family: var(--font-ui); font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+/* Sommaire : cinq onglets qui tiennent sur une ligne, sans défilement */
+.toc { display: flex; justify-content: space-between; gap: .25rem; padding-block: .15rem; }
+.toc a {
+  position: relative; padding: .6rem .2rem; white-space: nowrap;
+  font-family: var(--font-ui); font-size: .8rem; font-weight: 600; letter-spacing: .02em;
   color: var(--muted); text-decoration: none;
 }
-.bar nav a:hover { color: var(--ink); }
+.toc a:hover { color: var(--ink); }
+.toc a[aria-current="true"] { color: var(--ink); }
+.toc a[aria-current="true"]::after {
+  content: ""; position: absolute; left: .2rem; right: .2rem; bottom: .25rem; height: 2px; border-radius: 2px; background: var(--c, var(--gold));
+}
+/* Bande des mouvements : posée sous la barre, sans décaler la page */
+.strip {
+  position: absolute; left: 0; right: 0; top: 100%;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+}
+.strip.on { opacity: 1; transform: none; pointer-events: auto; }
+.strip-row { display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; padding-block: .45rem; scroll-behavior: smooth; }
+.strip-row::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; font-family: var(--font-ui); font-size: .72rem; font-weight: 600; white-space: nowrap;
+  padding: .35rem .6rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--rule); background: transparent; color: var(--muted);
+}
+.chip[aria-current="true"] { border-color: var(--amber); color: var(--bg); background: var(--amber); }
+@media (prefers-reduced-motion: reduce) { .strip { transition: none; } .strip-row { scroll-behavior: auto; } }
+
+/* Dock flottant : bouton mode salle, et en mode salle les flèches de mouvement */
+.dock {
+  position: fixed; z-index: 6; left: 0; right: 0; bottom: 0;
+  display: flex; justify-content: flex-end; align-items: center; gap: .5rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  pointer-events: none;
+}
+.dock > * { pointer-events: auto; }
 .salle-btn {
   flex: none; font-family: var(--font-ui); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-  padding: .45rem .75rem; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--gold); background: transparent; color: var(--gold);
+  padding: .7rem 1rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--gold); color: var(--gold);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, .8);
 }
-.salle-btn[aria-pressed="true"] { background: var(--gold); color: var(--bg); }
+.stepper { display: none; }
+:root[data-salle] .dock { justify-content: space-between; }
+:root[data-salle] .stepper {
+  display: flex; align-items: center; gap: .4rem; flex: 1; min-width: 0;
+  padding: .3rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface);
+}
+:root[data-salle] .salle-btn { padding: .7rem .8rem; background: var(--surface); border-color: var(--rule); color: var(--muted); }
+.step {
+  flex: none; font-family: var(--font-ui); font-size: .85rem; font-weight: 700; cursor: pointer;
+  border: 0; border-radius: 999px; padding: .6rem .85rem; background: transparent; color: var(--ink);
+}
+.step-next { background: var(--gold); color: var(--bg); }
+.step:disabled { opacity: .35; cursor: default; }
+.step-label {
+  flex: 1; min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--font-display); font-style: italic; font-size: 1rem; color: var(--ink);
+}
+main { padding-bottom: 5rem; }
+:root[data-salle] main { padding-bottom: 9rem; }
 
 /* ---------- Sections ---------- */
 main { padding-block: .5rem 3rem; }
-section { padding-block: 3rem .5rem; scroll-margin-top: 4rem; --c: var(--gold); }
+section { padding-block: 3rem .5rem; scroll-margin-top: 3.5rem; --c: var(--gold); }
+.mvt { scroll-margin-top: 6.25rem; }
 section > .wrap { display: grid; gap: 1.1rem; }
 .sec-label {
   font-family: var(--font-ui); font-size: .72rem; font-weight: 700; letter-spacing: .2em;
@@ -266,14 +317,17 @@ footer.end details[open] summary { margin-bottom: .75rem; }
 
 /* Langue */
 .lang-btn {
-  flex: none; font-family: var(--font-ui); font-size: .7rem; font-weight: 700; letter-spacing: .12em;
-  padding: .45rem .6rem; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--rule); background: transparent; color: var(--muted);
+  position: absolute; z-index: 2; top: 12px; right: max(16px, env(safe-area-inset-right, 0px));
+  font-family: var(--font-ui); font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+  padding: .5rem .75rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(238, 231, 215, .45); color: var(--ink);
+  background: rgba(8, 7, 6, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
-.lang-btn:hover { color: var(--ink); border-color: var(--muted); }
+.lang-btn:hover { border-color: var(--ink); }
 </style>
 
 <header class="hero">
+  <button class="lang-btn" id="lang-toggle" type="button" aria-label="Read in English" lang="en">EN</button>
   <div class="hero-photo">
     <img src="affiche-chef.jpg" width="745" height="505" alt="Jean-Philippe Sarcos dirigeant le chœur et l'orchestre de l'Académie du Palais royal dans une église illuminée pour Noël">
   </div>
@@ -293,33 +347,24 @@ footer.end details[open] summary { margin-bottom: .75rem; }
   </div>
 </header>
 
-<div class="bar">
+<div class="bar" id="bar">
   <div class="wrap">
-    <nav aria-label="Sections du guide" data-lang="fr">
-      <ul>
-        <li><a href="#programme">Programme</a></li>
-        <li><a href="#bizet">Bizet</a></li>
-        <li><a href="#mozart">Mozart</a></li>
-        <li><a href="#ecoute">Écoute</a></li>
-        <li><a href="#rameau">À vous !</a></li>
-        <li><a href="#interpretes">Interprètes</a></li>
-        <li><a href="#lexique">Lexique</a></li>
-      </ul>
+    <nav class="toc" aria-label="Sommaire" data-lang="fr">
+      <a href="#bizet" data-targets="bizet">Bizet</a>
+      <a href="#mozart" data-targets="mozart ecoute">Mozart</a>
+      <a href="#rameau" data-targets="rameau">Rameau</a>
+      <a href="#interpretes" data-targets="interpretes">Interprètes</a>
+      <a href="#lexique" data-targets="lexique" class="hide-salle">Lexique</a>
     </nav>
-    <nav aria-label="Guide sections" data-lang="en" lang="en" hidden>
-      <ul>
-        <li><a href="#programme-en">Programme</a></li>
-        <li><a href="#bizet-en">Bizet</a></li>
-        <li><a href="#mozart-en">Mozart</a></li>
-        <li><a href="#ecoute-en">Listening</a></li>
-        <li><a href="#rameau-en">Sing!</a></li>
-        <li><a href="#interpretes-en">Performers</a></li>
-        <li><a href="#lexique-en">Glossary</a></li>
-      </ul>
+    <nav class="toc" aria-label="Contents" data-lang="en" lang="en" hidden>
+      <a href="#bizet-en" data-targets="bizet-en">Bizet</a>
+      <a href="#mozart-en" data-targets="mozart-en ecoute-en">Mozart</a>
+      <a href="#rameau-en" data-targets="rameau-en">Rameau</a>
+      <a href="#interpretes-en" data-targets="interpretes-en">Performers</a>
+      <a href="#lexique-en" data-targets="lexique-en" class="hide-salle">Glossary</a>
     </nav>
-    <button class="lang-btn" id="lang-toggle" type="button" aria-label="Read in English" lang="en">EN</button>
-    <button class="salle-btn" id="salle-toggle" type="button" aria-pressed="false" title="Écran très sombre pour lire pendant le concert">Mode salle</button>
   </div>
+  <div class="strip" id="strip" aria-label="Mouvements de la messe"><div class="wrap"><div class="strip-row" id="strip-row"></div></div></div>
 </div>
 
 <main data-lang="fr">
@@ -338,7 +383,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
   </div>
 </section>
 
-<section id="bizet" class="hide-salle" style="--c: var(--red)">
+<section id="bizet" style="--c: var(--red)">
   <div class="wrap">
     <p class="sec-label">I · Bizet</p>
     <h2>Une chasse dans la forêt d'Ostie</h2>
@@ -347,7 +392,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <p>Le premier mouvement peint un paysage : la forêt de pins qui borde la mer près d'Ostie, l'ancien port de Rome. Il s'ouvre dans le calme, avec les cors au premier plan, puis la chasse s'élance et l'orchestre s'anime.</p>
     <p class="listen"><b>À écouter</b>Le contraste entre l'introduction paisible et l'énergie de la course. Les cors, instruments de la chasse par excellence, servent de fil conducteur.</p>
       <p class="listen"><b>Guettez</b>Le basculement du calme à l'agitation : le tempo s'accélère, les cuivres sonnent comme des appels de chasse, et l'orchestre se lance au galop. Fermez les yeux et laissez l'image se former : les pins, la mer, la course.</p>
-    <div class="note"><strong>Pourquoi Bizet avant Mozart ?</strong> Les deux œuvres sont en <em>ut</em> : ut majeur pour Bizet, ut mineur pour Mozart. On passe de la lumière d'un paysage romain à la gravité d'une messe.</div>
+    <div class="note hide-salle"><strong>Pourquoi Bizet avant Mozart ?</strong> Les deux œuvres sont en <em>ut</em> : ut majeur pour Bizet, ut mineur pour Mozart. On passe de la lumière d'un paysage romain à la gravité d'une messe.</div>
   </div>
 </section>
 
@@ -404,7 +449,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     </ul>
 
     <p class="part-title">Kyrie</p>
-    <article class="mvt">
+    <article class="mvt" id="m-kyrie" data-nav="Kyrie">
       <header>
         <h3>Kyrie</h3>
         <div class="tags"><span class="tag key">ut mineur</span><span class="tag">Andante moderato</span><span class="tag voices">Chœur · Soprano</span></div>
@@ -421,7 +466,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     </article>
 
     <p class="part-title">Gloria</p>
-    <article class="mvt">
+    <article class="mvt" id="m-gloria" data-nav="Gloria">
       <header>
         <h3>Gloria in excelsis</h3>
         <div class="tags"><span class="tag key">ut majeur</span><span class="tag">Allegro vivace</span><span class="tag voices">Chœur</span></div>
@@ -436,7 +481,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-laudamus" data-nav="Laudamus">
       <header>
         <h3>Laudamus te</h3>
         <div class="tags"><span class="tag key">fa majeur</span><span class="tag">Allegro aperto</span><span class="tag voices">Soprano</span></div>
@@ -451,7 +496,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-gratias" data-nav="Gratias">
       <header>
         <h3>Gratias</h3>
         <div class="tags"><span class="tag key">la mineur</span><span class="tag">Adagio</span><span class="tag voices">Chœur à 5 voix</span></div>
@@ -465,7 +510,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-domine-deus" data-nav="Domine Deus">
       <header>
         <h3>Domine Deus</h3>
         <div class="tags"><span class="tag key">ré mineur</span><span class="tag">Allegro moderato</span><span class="tag voices">Deux sopranos</span></div>
@@ -482,7 +527,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-qui-tollis" data-nav="Qui tollis">
       <header>
         <h3>Qui tollis</h3>
         <div class="tags"><span class="tag key">sol mineur</span><span class="tag">Largo</span><span class="tag voices">Double chœur à 8 voix</span></div>
@@ -498,7 +543,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-quoniam" data-nav="Quoniam">
       <header>
         <h3>Quoniam</h3>
         <div class="tags"><span class="tag key">mi mineur</span><span class="tag">Allegro</span><span class="tag voices">Deux sopranos · Ténor</span></div>
@@ -514,7 +559,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-cum-sancto" data-nav="Cum Sancto">
       <header>
         <h3>Jesu Christe · Cum Sancto Spiritu</h3>
         <div class="tags"><span class="tag key">ut majeur</span><span class="tag">Adagio · Alla breve</span><span class="tag voices">Chœur</span></div>
@@ -530,7 +575,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     </article>
 
     <p class="part-title">Credo</p>
-    <article class="mvt">
+    <article class="mvt" id="m-credo" data-nav="Credo">
       <header>
         <h3>Credo in unum Deum</h3>
         <div class="tags"><span class="tag key">ut majeur</span><span class="tag">Allegro maestoso</span><span class="tag voices">Chœur à 5 voix</span></div>
@@ -550,7 +595,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-incarnatus" data-nav="Incarnatus">
       <header>
         <h3>Et incarnatus est</h3>
         <div class="tags"><span class="tag key">fa majeur</span><span class="tag">Andante · 6/8</span><span class="tag voices">Soprano · flûte, hautbois, basson</span></div>
@@ -566,7 +611,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     </article>
 
     <p class="part-title">Sanctus</p>
-    <article class="mvt">
+    <article class="mvt" id="m-sanctus" data-nav="Sanctus">
       <header>
         <h3>Sanctus · Osanna</h3>
         <div class="tags"><span class="tag key">ut majeur</span><span class="tag">Largo · Allegro comodo</span><span class="tag voices">Double chœur à 8 voix</span></div>
@@ -582,7 +627,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-benedictus" data-nav="Benedictus">
       <header>
         <h3>Benedictus · Osanna</h3>
         <div class="tags"><span class="tag key">la mineur</span><span class="tag">Allegro comodo</span><span class="tag voices">Quatuor de solistes · double chœur</span></div>
@@ -694,7 +739,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
   </div>
 </section>
 
-<section id="bizet-en" class="hide-salle" style="--c: var(--red)">
+<section id="bizet-en" style="--c: var(--red)">
   <div class="wrap">
     <p class="sec-label">I · Bizet</p>
     <h2>A hunt in the forest of Ostia</h2>
@@ -703,7 +748,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     <p>The first movement paints a landscape: the pine forest along the sea near Ostia, the ancient port of Rome. It opens calmly, with the horns in the foreground, then the hunt sets off and the orchestra comes alive.</p>
     <p class="listen"><b>Listen for</b>The contrast between the peaceful introduction and the energy of the chase. The horns, the hunting instrument above all others, run through the whole movement.</p>
     <p class="listen"><b>Watch out for</b>The switch from calm to agitation: the tempo picks up, the brass sound like hunting calls, and the orchestra breaks into a gallop. Close your eyes and let the picture form: the pines, the sea, the chase.</p>
-    <div class="note"><strong>Why Bizet before Mozart?</strong> Both works are in C: C major for Bizet, C minor for Mozart. We move from the light of a Roman landscape to the gravity of a Mass.</div>
+    <div class="note hide-salle"><strong>Why Bizet before Mozart?</strong> Both works are in C: C major for Bizet, C minor for Mozart. We move from the light of a Roman landscape to the gravity of a Mass.</div>
   </div>
 </section>
 
@@ -760,7 +805,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     </ul>
 
     <p class="part-title">Kyrie</p>
-    <article class="mvt">
+    <article class="mvt" id="m-kyrie-en" data-nav="Kyrie">
       <header>
         <h3>Kyrie</h3>
         <div class="tags"><span class="tag key">C minor</span><span class="tag">Andante moderato</span><span class="tag voices">Choir · Soprano</span></div>
@@ -777,7 +822,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     </article>
 
     <p class="part-title">Gloria</p>
-    <article class="mvt">
+    <article class="mvt" id="m-gloria-en" data-nav="Gloria">
       <header>
         <h3>Gloria in excelsis</h3>
         <div class="tags"><span class="tag key">C major</span><span class="tag">Allegro vivace</span><span class="tag voices">Choir</span></div>
@@ -792,7 +837,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-laudamus-en" data-nav="Laudamus">
       <header>
         <h3>Laudamus te</h3>
         <div class="tags"><span class="tag key">F major</span><span class="tag">Allegro aperto</span><span class="tag voices">Soprano</span></div>
@@ -807,7 +852,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-gratias-en" data-nav="Gratias">
       <header>
         <h3>Gratias</h3>
         <div class="tags"><span class="tag key">A minor</span><span class="tag">Adagio</span><span class="tag voices">Five-part choir</span></div>
@@ -821,7 +866,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-domine-deus-en" data-nav="Domine Deus">
       <header>
         <h3>Domine Deus</h3>
         <div class="tags"><span class="tag key">D minor</span><span class="tag">Allegro moderato</span><span class="tag voices">Two sopranos</span></div>
@@ -838,7 +883,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-qui-tollis-en" data-nav="Qui tollis">
       <header>
         <h3>Qui tollis</h3>
         <div class="tags"><span class="tag key">G minor</span><span class="tag">Largo</span><span class="tag voices">Eight-part double choir</span></div>
@@ -854,7 +899,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-quoniam-en" data-nav="Quoniam">
       <header>
         <h3>Quoniam</h3>
         <div class="tags"><span class="tag key">E minor</span><span class="tag">Allegro</span><span class="tag voices">Two sopranos · Tenor</span></div>
@@ -870,7 +915,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-cum-sancto-en" data-nav="Cum Sancto">
       <header>
         <h3>Jesu Christe · Cum Sancto Spiritu</h3>
         <div class="tags"><span class="tag key">C major</span><span class="tag">Adagio · Alla breve</span><span class="tag voices">Choir</span></div>
@@ -886,7 +931,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     </article>
 
     <p class="part-title">Credo</p>
-    <article class="mvt">
+    <article class="mvt" id="m-credo-en" data-nav="Credo">
       <header>
         <h3>Credo in unum Deum</h3>
         <div class="tags"><span class="tag key">C major</span><span class="tag">Allegro maestoso</span><span class="tag voices">Five-part choir</span></div>
@@ -906,7 +951,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-incarnatus-en" data-nav="Incarnatus">
       <header>
         <h3>Et incarnatus est</h3>
         <div class="tags"><span class="tag key">F major</span><span class="tag">Andante · 6/8</span><span class="tag voices">Soprano · flute, oboe, bassoon</span></div>
@@ -922,7 +967,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     </article>
 
     <p class="part-title">Sanctus</p>
-    <article class="mvt">
+    <article class="mvt" id="m-sanctus-en" data-nav="Sanctus">
       <header>
         <h3>Sanctus · Osanna</h3>
         <div class="tags"><span class="tag key">C major</span><span class="tag">Largo · Allegro comodo</span><span class="tag voices">Eight-part double choir</span></div>
@@ -938,7 +983,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       </details>
     </article>
 
-    <article class="mvt">
+    <article class="mvt" id="m-benedictus-en" data-nav="Benedictus">
       <header>
         <h3>Benedictus · Osanna</h3>
         <div class="tags"><span class="tag key">A minor</span><span class="tag">Allegro comodo</span><span class="tag voices">Solo quartet · double choir</span></div>
@@ -1080,33 +1125,146 @@ footer.end details[open] summary { margin-bottom: .75rem; }
 </footer>
 
 
+<div class="dock" id="dock">
+  <div class="stepper" id="stepper">
+    <button class="step" id="step-prev" type="button" aria-label="Mouvement précédent">‹</button>
+    <span class="step-label" id="step-label" aria-live="polite"></span>
+    <button class="step step-next" id="step-next" type="button"><span id="step-next-text">Suivant</span> ›</button>
+  </div>
+  <button class="salle-btn" id="salle-toggle" type="button" aria-pressed="false">Mode salle</button>
+</div>
+
 <script>
 (function () {
   var root = document.documentElement;
+  var bar = document.getElementById('bar');
+  var strip = document.getElementById('strip');
+  var stripRow = document.getElementById('strip-row');
   var salleBtn = document.getElementById('salle-toggle');
   var langBtn = document.getElementById('lang-toggle');
+  var prevBtn = document.getElementById('step-prev');
+  var nextBtn = document.getElementById('step-next');
+  var nextText = document.getElementById('step-next-text');
+  var stepLabel = document.getElementById('step-label');
   var lang = 'fr';
   var lock = null;
-  var labels = {
-    fr: { on: 'Quitter', off: 'Mode salle', title: 'Écran très sombre pour lire pendant le concert' },
-    en: { on: 'Exit', off: 'Concert mode', title: 'Very dark screen for reading during the concert' }
+  var steps = [], chips = [], current = -1;
+
+  var T = {
+    fr: { on: '☀', onLabel: 'Quitter le mode salle', off: '☾ Mode salle', offLabel: 'Écran très sombre pour lire pendant le concert',
+          next: 'Suivant', prev: 'Mouvement précédent', nextLabel: 'Mouvement suivant', bizet: 'Bizet · Roma', rameau: 'Bis · La Nuit', start: 'Début du concert' },
+    en: { on: '☀', onLabel: 'Exit concert mode', off: '☾ Concert mode', offLabel: 'Very dark screen for reading during the concert',
+          next: 'Next', prev: 'Previous movement', nextLabel: 'Next movement', bizet: 'Bizet · Roma', rameau: 'Encore · La Nuit', start: 'Start of the concert' }
   };
+
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function paintSalle() {
-    var on = root.hasAttribute('data-salle');
-    salleBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    salleBtn.textContent = on ? labels[lang].on : labels[lang].off;
-    salleBtn.title = labels[lang].title;
+  function main() { return document.querySelector('main[data-lang="' + lang + '"]'); }
+  function salle() { return root.hasAttribute('data-salle'); }
+  function visible(el) { return el && el.offsetParent !== null; }
+  /* Ligne de repère fixe sous la barre (bande des mouvements comprise), pour un repérage stable */
+  function offset() { return bar.getBoundingClientRect().bottom + 64; }
+
+  /* Étapes du concert dans l'ordre : Bizet, chaque mouvement de la messe, le bis */
+  function buildSteps() {
+    var m = main(), sfx = lang === 'en' ? '-en' : '';
+    steps = [];
+    steps.push({ el: document.getElementById('bizet' + sfx), label: T[lang].bizet });
+    m.querySelectorAll('article.mvt').forEach(function (a) { steps.push({ el: a, label: a.getAttribute('data-nav'), mvt: true }); });
+    steps.push({ el: document.getElementById('rameau' + sfx), label: T[lang].rameau });
+    stripRow.innerHTML = '';
+    chips = [];
+    steps.forEach(function (st, i) {
+      if (!st.mvt) return;
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'chip'; c.textContent = st.label;
+      c.addEventListener('click', function () { go(i); });
+      stripRow.appendChild(c);
+      chips[i] = c;
+    });
+    current = -1;
   }
+
+  function go(i) {
+    if (i < 0 || i >= steps.length) return;
+    steps[i].el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  /* Repère la section et le mouvement en cours pendant le défilement */
+  function update() {
+    var line = offset();
+    var i, idx = -1;
+    for (i = 0; i < steps.length; i++) {
+      if (steps[i].el.getBoundingClientRect().top <= line) idx = i; else break;
+    }
+    var m = main();
+    var ecoute = m.querySelector('section[id^="ecoute"]');
+    var r = ecoute.getBoundingClientRect();
+    var inEcoute = r.top <= line && r.bottom > line + 40;
+    strip.classList.toggle('on', inEcoute);
+
+    if (idx !== current) {
+      current = idx;
+      chips.forEach(function (c, j) { if (c) c.setAttribute('aria-current', j === idx ? 'true' : 'false'); });
+      var c = chips[idx];
+      if (c) stripRow.scrollTo({ left: c.offsetLeft - stripRow.clientWidth / 2 + c.offsetWidth / 2 });
+      stepLabel.textContent = idx < 0 ? T[lang].start : steps[idx].label;
+      prevBtn.disabled = idx <= 0;
+      nextBtn.disabled = idx >= steps.length - 1;
+    }
+
+    /* Onglet actif du sommaire */
+    var sections = [].slice.call(m.querySelectorAll(':scope > section')).filter(visible);
+    var cur = null;
+    sections.forEach(function (sec) { if (sec.getBoundingClientRect().top <= line) cur = sec; });
+    document.querySelectorAll('.toc[data-lang="' + lang + '"] a').forEach(function (a) {
+      var on = !!cur && a.getAttribute('data-targets').split(' ').indexOf(cur.id) >= 0;
+      a.setAttribute('aria-current', on ? 'true' : 'false');
+      if (on) a.style.setProperty('--c', getComputedStyle(cur).getPropertyValue('--c'));
+    });
+  }
+  var ticking = false;
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); } }
+
+  /* Le sommaire mène à la première section visible (en mode salle, Mozart mène au guide d'écoute) */
+  document.querySelectorAll('.toc a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var ids = a.getAttribute('data-targets').split(' ');
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (visible(el)) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      }
+    });
+  });
+
+  function paint() {
+    var on = salle(), t = T[lang];
+    salleBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    salleBtn.textContent = on ? t.on : t.off;
+    salleBtn.setAttribute('aria-label', on ? t.onLabel : t.offLabel);
+    salleBtn.title = on ? t.onLabel : t.offLabel;
+    nextText.textContent = t.next;
+    nextBtn.setAttribute('aria-label', t.nextLabel);
+    prevBtn.setAttribute('aria-label', t.prev);
+    strip.setAttribute('aria-label', lang === 'fr' ? 'Mouvements de la messe' : 'Movements of the Mass');
+    current = -1;
+    update();
+  }
+
   function setSalle(on) {
     if (on) root.setAttribute('data-salle', ''); else root.removeAttribute('data-salle');
     store('salle', on ? '1' : '0');
+    /* En mode salle, les textes latins sont dépliés d'office */
+    document.querySelectorAll('details.text').forEach(function (d) {
+      if (on && !d.open) { d.open = true; d.setAttribute('data-auto', ''); }
+      else if (!on && d.hasAttribute('data-auto')) { d.open = false; d.removeAttribute('data-auto'); }
+    });
     if (on && navigator.wakeLock) {
       navigator.wakeLock.request('screen').then(function (l) { lock = l; }).catch(function () {});
     } else if (!on && lock) { lock.release().catch(function () {}); lock = null; }
-    paintSalle();
+    paint();
   }
+
   function setLang(l) {
     lang = l === 'en' ? 'en' : 'fr';
     root.lang = lang;
@@ -1115,13 +1273,24 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     langBtn.setAttribute('lang', lang === 'fr' ? 'en' : 'fr');
     langBtn.setAttribute('aria-label', lang === 'fr' ? 'Read in English' : 'Lire en français');
     store('lang', lang);
-    paintSalle();
+    buildSteps();
+    paint();
   }
+
   var start = location.hash === '#en' ? 'en' : (location.hash === '#fr' ? 'fr' : read('lang'));
   setLang(start || 'fr');
   if (read('salle') === '1') setSalle(true);
-  salleBtn.addEventListener('click', function () { setSalle(!root.hasAttribute('data-salle')); });
+
+  salleBtn.addEventListener('click', function () {
+    var anchor = steps[current] ? steps[current].el : null;
+    setSalle(!salle());
+    if (anchor && visible(anchor)) anchor.scrollIntoView({ behavior: 'instant', block: 'start' });
+  });
   langBtn.addEventListener('click', function () { setLang(lang === 'fr' ? 'en' : 'fr'); window.scrollTo(0, 0); });
+  prevBtn.addEventListener('click', function () { go(current - 1); });
+  nextBtn.addEventListener('click', function () { go(current + 1); });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
   window.addEventListener('hashchange', function () {
     if (location.hash === '#en' || location.hash === '#fr') setLang(location.hash.slice(1));
   });
