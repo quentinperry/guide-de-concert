@@ -278,6 +278,16 @@ ul.plain li::marker { color: var(--c); }
 /* Pied de page : infos pratiques reléguées ici */
 footer.end { border-top: 1px solid var(--rule); margin-top: 3rem; padding-block: 1.5rem 2rem; }
 footer.end .wrap { display: grid; gap: 1rem; }
+.playlist { display: grid; gap: .35rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
+.playlist-title { font-family: var(--font-display); font-size: 1.5rem; color: var(--ink); }
+.playlist-text { font-family: var(--font-ui); font-size: .88rem; color: var(--muted); }
+.playlist-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; }
+.pl-btn {
+  display: inline-flex; align-items: center; padding: .6rem 1.2rem; border-radius: 999px;
+  font-family: var(--font-ui); font-size: .74rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gold); text-decoration: none; border: 1px solid var(--gold);
+}
+.pl-btn:hover { background: var(--gold); color: var(--bg); }
 footer.end details summary {
   cursor: pointer; font-family: var(--font-ui); font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
 }
@@ -1186,6 +1196,14 @@ footer.end details[open] summary { margin-bottom: .75rem; }
 
 <footer class="end hide-salle" data-lang="fr">
   <div class="wrap">
+    <div class="playlist">
+      <p class="playlist-title">La playlist du concert</p>
+      <p class="playlist-text">Prolongez la soirée chez vous en réécoutant la musique du concert.</p>
+      <div class="playlist-links">
+        <a class="pl-btn" href="https://open.spotify.com/playlist/65Jdo7KsGgc72XqpeLNszF" target="_blank" rel="noopener">Spotify</a>
+        <a class="pl-btn" href="https://link.deezer.com/s/357XeWvppOJFd8Wla2B8I" target="_blank" rel="noopener">Deezer</a>
+      </div>
+    </div>
     <details>
       <summary>Dates et accès</summary>
       <ul class="dates">
@@ -1208,6 +1226,14 @@ footer.end details[open] summary { margin-bottom: .75rem; }
 </footer>
 <footer class="end hide-salle" data-lang="en" lang="en" hidden>
   <div class="wrap">
+    <div class="playlist">
+      <p class="playlist-title">The concert playlist</p>
+      <p class="playlist-text">Carry the evening home and listen again to the music of the concert.</p>
+      <div class="playlist-links">
+        <a class="pl-btn" href="https://open.spotify.com/playlist/65Jdo7KsGgc72XqpeLNszF" target="_blank" rel="noopener">Spotify</a>
+        <a class="pl-btn" href="https://link.deezer.com/s/357XeWvppOJFd8Wla2B8I" target="_blank" rel="noopener">Deezer</a>
+      </div>
+    </div>
     <details>
       <summary>Dates and access</summary>
       <ul class="dates">
