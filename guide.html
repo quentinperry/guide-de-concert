@@ -278,18 +278,22 @@ ul.plain li::marker { color: var(--c); }
 /* Pied de page : infos pratiques reléguées ici */
 footer.end { border-top: 1px solid var(--rule); margin-top: 3rem; padding-block: 1.5rem 2rem; }
 footer.end .wrap { display: grid; gap: 1rem; }
-.playlist { display: grid; gap: .35rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
-.playlist-title { font-family: var(--font-display); font-size: 1.5rem; color: var(--ink); }
-.playlist-text { font-family: var(--font-ui); font-size: .88rem; color: var(--muted); }
-.playlist-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; }
-.pl-btn {
-  display: inline-flex; align-items: center; padding: .6rem 1.2rem; border-radius: 999px;
+.pl-row { display: grid; grid-template-columns: 2.4rem 1fr; gap: .2rem .75rem; padding-block: 1rem 1.1rem; border-bottom: 1px solid var(--rule); }
+.pl-row > * { grid-column: 2; }
+.pl-row .n { grid-column: 1; grid-row: 1 / span 3; font-family: var(--font-display); font-size: 1.7rem; line-height: 1.05; color: var(--gold); }
+.pl-row .t { font-size: 1.12rem; font-weight: 600; font-style: italic; }
+.pl-row .d { font-family: var(--font-ui); font-size: .85rem; color: var(--muted); }
+.pl-links { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-top: .35rem; }
+.pl-links a {
   font-family: var(--font-ui); font-size: .74rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--gold); text-decoration: none; border: 1px solid var(--gold);
+  color: var(--gold); text-decoration: none; padding-block: .3rem;
+  background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 1px no-repeat; transition: background-size .25s ease;
 }
-.pl-btn:hover { background: var(--gold); color: var(--bg); }
-.prog-playlist { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
-.prog-playlist span { font-family: var(--font-ui); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); flex-basis: 100%; }
+.pl-links a span { display: inline-block; margin-left: .35em; transition: transform .2s ease; }
+.pl-links a:hover, .pl-links a:focus-visible { background-size: 100% 1px; }
+.pl-links a:hover span { transform: translate(2px, -2px); }
+.pl-row.pl-end { border-top: 0; padding-top: 0; padding-bottom: 1.25rem; }
+.prog + .pl-row { margin-bottom: 1.25rem; }
 footer.end details summary {
   cursor: pointer; font-family: var(--font-ui); font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
 }
@@ -413,10 +417,11 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       <li><span class="n">III</span><span class="t">Rutter, Angels' Carol</span><span class="d">Un chant de Noël pour chœur (1988). Environ 4 minutes.</span></li>
       <li><span class="n">IV</span><span class="t">Rameau, La Nuit</span><span class="d">En bis, un chœur participatif : c'est vous qui chantez. Environ 3 minutes.</span></li>
     </ol>
-    <div class="prog-playlist">
-      <span>La playlist du concert</span>
-      <a class="pl-btn" href="https://open.spotify.com/playlist/65Jdo7KsGgc72XqpeLNszF" target="_blank" rel="noopener">Spotify</a>
-      <a class="pl-btn" href="https://link.deezer.com/s/357XeWvppOJFd8Wla2B8I" target="_blank" rel="noopener">Deezer</a>
+    <div class="pl-row">
+      <span class="n" aria-hidden="true">♪&#xFE0E;</span>
+      <p class="t">La playlist du concert</p>
+      <p class="d">Les œuvres de ce soir, à écouter avant de venir ou en rentrant.</p>
+      <p class="pl-links" aria-label="Écouter la playlist"><a href="https://open.spotify.com/playlist/65Jdo7KsGgc72XqpeLNszF" target="_blank" rel="noopener">Spotify<span aria-hidden="true">↗</span></a><a href="https://link.deezer.com/s/357XeWvppOJFd8Wla2B8I" target="_blank" rel="noopener">Deezer<span aria-hidden="true">↗</span></a></p>
     </div>
     <div class="note">
       <p><strong>Pendant le concert,</strong> touchez <strong>☾ Mode salle</strong>, en bas à droite de l'écran. La page passe en très faible luminosité pour ne pas gêner vos voisins, et les textes chantés s'ouvrent tout seuls. En bas de l'écran, le bouton <strong>Suivant</strong> vous mène d'une œuvre ou d'un mouvement au suivant, et ☀ ramène l'affichage normal. Pensez aussi à mettre votre téléphone en silencieux.</p>
@@ -816,10 +821,11 @@ footer.end details[open] summary { margin-bottom: .75rem; }
       <li><span class="n">III</span><span class="t">Rutter, Angels' Carol</span><span class="d">A Christmas carol for choir (1988). About 4 minutes.</span></li>
       <li><span class="n">IV</span><span class="t">Rameau, La Nuit</span><span class="d">As an encore, a sing-along: this one is yours. About 3 minutes.</span></li>
     </ol>
-    <div class="prog-playlist">
-      <span>The concert playlist</span>
-      <a class="pl-btn" href="https://open.spotify.com/playlist/65Jdo7KsGgc72XqpeLNszF" target="_blank" rel="noopener">Spotify</a>
-      <a class="pl-btn" href="https://link.deezer.com/s/357XeWvppOJFd8Wla2B8I" target="_blank" rel="noopener">Deezer</a>
+    <div class="pl-row">
+      <span class="n" aria-hidden="true">♪&#xFE0E;</span>
+      <p class="t">The concert playlist</p>
+      <p class="d">Tonight's works, to listen to before you come or on your way home.</p>
+      <p class="pl-links" aria-label="Listen to the playlist"><a href="https://open.spotify.com/playlist/65Jdo7KsGgc72XqpeLNszF" target="_blank" rel="noopener">Spotify<span aria-hidden="true">↗</span></a><a href="https://link.deezer.com/s/357XeWvppOJFd8Wla2B8I" target="_blank" rel="noopener">Deezer<span aria-hidden="true">↗</span></a></p>
     </div>
     <div class="note">
       <p><strong>During the concert,</strong> tap <strong>☾ Concert mode</strong> at the bottom right of the screen. The page dims right down so you don't disturb your neighbours, and the sung texts open automatically. At the bottom of the screen, the <strong>Next</strong> button takes you from one work or movement to the next, and ☀ brings back the normal display. Please also switch your phone to silent.</p>
@@ -1208,13 +1214,11 @@ footer.end details[open] summary { margin-bottom: .75rem; }
 
 <footer class="end hide-salle" data-lang="fr">
   <div class="wrap">
-    <div class="playlist">
-      <p class="playlist-title">La playlist du concert</p>
-      <p class="playlist-text">Prolongez la soirée chez vous en réécoutant la musique du concert.</p>
-      <div class="playlist-links">
-        <a class="pl-btn" href="https://open.spotify.com/playlist/65Jdo7KsGgc72XqpeLNszF" target="_blank" rel="noopener">Spotify</a>
-        <a class="pl-btn" href="https://link.deezer.com/s/357XeWvppOJFd8Wla2B8I" target="_blank" rel="noopener">Deezer</a>
-      </div>
+    <div class="pl-row pl-end">
+      <span class="n" aria-hidden="true">♪&#xFE0E;</span>
+      <p class="t">La playlist du concert</p>
+      <p class="d">Prolongez la soirée chez vous en réécoutant la musique du concert.</p>
+      <p class="pl-links" aria-label="Écouter la playlist"><a href="https://open.spotify.com/playlist/65Jdo7KsGgc72XqpeLNszF" target="_blank" rel="noopener">Spotify<span aria-hidden="true">↗</span></a><a href="https://link.deezer.com/s/357XeWvppOJFd8Wla2B8I" target="_blank" rel="noopener">Deezer<span aria-hidden="true">↗</span></a></p>
     </div>
     <details>
       <summary>Dates et accès</summary>
@@ -1238,13 +1242,11 @@ footer.end details[open] summary { margin-bottom: .75rem; }
 </footer>
 <footer class="end hide-salle" data-lang="en" lang="en" hidden>
   <div class="wrap">
-    <div class="playlist">
-      <p class="playlist-title">The concert playlist</p>
-      <p class="playlist-text">Carry the evening home and listen again to the music of the concert.</p>
-      <div class="playlist-links">
-        <a class="pl-btn" href="https://open.spotify.com/playlist/65Jdo7KsGgc72XqpeLNszF" target="_blank" rel="noopener">Spotify</a>
-        <a class="pl-btn" href="https://link.deezer.com/s/357XeWvppOJFd8Wla2B8I" target="_blank" rel="noopener">Deezer</a>
-      </div>
+    <div class="pl-row pl-end">
+      <span class="n" aria-hidden="true">♪&#xFE0E;</span>
+      <p class="t">The concert playlist</p>
+      <p class="d">Carry the evening home and listen again to the music of the concert.</p>
+      <p class="pl-links" aria-label="Listen to the playlist"><a href="https://open.spotify.com/playlist/65Jdo7KsGgc72XqpeLNszF" target="_blank" rel="noopener">Spotify<span aria-hidden="true">↗</span></a><a href="https://link.deezer.com/s/357XeWvppOJFd8Wla2B8I" target="_blank" rel="noopener">Deezer<span aria-hidden="true">↗</span></a></p>
     </div>
     <details>
       <summary>Dates and access</summary>
