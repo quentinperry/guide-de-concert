@@ -1413,6 +1413,25 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     paint();
   }
 
+  /* L'adresse reflète la langue : ?lang=en pour l'anglais, rien pour le français (par défaut) */
+  function syncUrl() {
+    try {
+      var u = new URL(location.href);
+      if (lang === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+      if (u.hash === '#en' || u.hash === '#fr') u.hash = '';
+      if (u.href !== location.href) history.replaceState(history.state, '', u.href);
+    } catch (e) {}
+  }
+  function urlLang() {
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (q === 'en' || q === 'fr') return q;
+    var h = location.hash;
+    if (h === '#en' || h === '#fr') return h.slice(1);
+    if (/-en$/.test(h)) return 'en';
+    return null;
+  }
+
   function setLang(l) {
     lang = l === 'en' ? 'en' : 'fr';
     root.lang = lang;
@@ -1421,6 +1440,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     langBtn.setAttribute('lang', lang === 'fr' ? 'en' : 'fr');
     langBtn.setAttribute('aria-label', lang === 'fr' ? 'Read in English' : 'Lire en français');
     store('lang', lang);
+    syncUrl();
     buildSteps();
     paint();
   }
@@ -1543,7 +1563,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
   wrapTerms(document.querySelector('main[data-lang="fr"]'), 'fr');
   wrapTerms(document.querySelector('main[data-lang="en"]'), 'en');
 
-  var start = location.hash === '#en' ? 'en' : (location.hash === '#fr' ? 'fr' : read('lang'));
+  var start = urlLang() || read('lang');
   setLang(start || 'fr');
   if (read('salle') === '1') setSalle(true);
 
@@ -1552,7 +1572,10 @@ footer.end details[open] summary { margin-bottom: .75rem; }
     setSalle(!salle());
     if (anchor && visible(anchor)) anchor.scrollIntoView({ behavior: 'instant', block: 'start' });
   });
-  langBtn.addEventListener('click', function () { setLang(lang === 'fr' ? 'en' : 'fr'); window.scrollTo(0, 0); });
+  langBtn.addEventListener('click', function () {
+    try { if (location.hash) history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+    setLang(lang === 'fr' ? 'en' : 'fr'); window.scrollTo(0, 0);
+  });
   prevBtn.addEventListener('click', function () { go(current - 1); });
   nextBtn.addEventListener('click', function () { go(current + 1); });
   window.addEventListener('scroll', onScroll, { passive: true });

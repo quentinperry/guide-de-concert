@@ -27,6 +27,7 @@ jobs:
           sh build.sh
           mkdir _site
           cp index.html affiche-chef.jpg rameau-la-nuit-partition.pdf _site/
+          cp -r en _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
