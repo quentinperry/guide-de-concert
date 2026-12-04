@@ -34,6 +34,7 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
+  margin: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-text);
@@ -76,7 +77,25 @@ p { margin: 0; }
     radial-gradient(1.3px 1.3px at 92% 22%, var(--gold), transparent 70%),
     radial-gradient(1px 1px at 6% 90%, var(--gold), transparent 70%);
 }
+/* Bureau : photo et titre côte à côte. La photo ne dépasse jamais sa taille d'origine pour rester nette. */
+@media (min-width: 960px) {
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 745px) minmax(22rem, 1fr); align-items: center;
+    column-gap: clamp(1.5rem, 4vw, 4rem); max-width: 76rem; margin-inline: auto;
+    min-height: min(100svh, 48rem); padding: 3.5rem clamp(1.5rem, 4vw, 3rem) 3rem;
+  }
+  .hero-photo { max-width: 745px; width: 100%; margin: 0; }
+  .hero-photo::after {
+    background: linear-gradient(to bottom, var(--bg) 0, transparent 10%, transparent 82%, var(--bg) 100%),
+                linear-gradient(to right, var(--bg) 0, transparent 8%, transparent 80%, var(--bg) 100%);
+  }
+  .hero-text { margin-top: 0; padding: 0; max-width: none; gap: 1.1rem; }
+  .hero h1 { font-size: clamp(4.5rem, 7vw, 6.5rem); }
+  .hero .sub { font-size: 1.2rem; }
+  .hero .with { font-size: .82rem; line-height: 1.8; }
+}
 :root[data-salle] .hero-photo { display: none; }
+:root[data-salle] .hero { display: block; min-height: 0; padding: 0; }
 :root[data-salle] .hero-text { margin-top: 0; padding-top: 2rem; background: none; }
 .hero h1 { font-size: clamp(3rem, 14vw, 5.2rem); letter-spacing: .06em; font-weight: 400; line-height: 1; }
 .hero .sub {
