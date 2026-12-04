@@ -16,3 +16,4 @@ Version anglaise : https://quentinperry.github.io/guide-de-concert/en/ (redirige
 - `qr-code-en.png` et `qr-code-en.svg` : QR code vers la version anglaise.
 - `en/index.html` : raccourci `/en/` qui ouvre le guide en anglais.
 - `affiche-chef.jpg`, `rameau-la-nuit-partition.pdf` : photo d'ouverture et partition du chœur participatif.
+- `partage.jpg`, `partage-en.jpg` : images d'aperçu (1200 × 630) affichées quand on partage le lien, en français et en anglais.
