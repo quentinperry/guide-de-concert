@@ -27,7 +27,7 @@ jobs:
           sh build.sh
           mkdir _site
           cp index.html photo-concert-800.jpg photo-concert-1600.jpg partage.jpg partage-en.jpg rameau-la-nuit-partition.pdf _site/
-          cp -r en _site/
+          cp -r en icones favicon.ico manifest.webmanifest _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

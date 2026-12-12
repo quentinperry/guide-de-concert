@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Le guide du spectateur de la Grande messe en ut mineur de Mozart, avec Bizet, Rutter et Rameau, par le chœur et l'orchestre de l'Académie du Palais royal.">
 <meta name="theme-color" content="#080706">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Messe en ut">
+<meta name="application-name" content="Messe en ut">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="canonical" href="https://quentinperry.github.io/guide-de-concert/">
 <link rel="alternate" hreflang="fr" href="https://quentinperry.github.io/guide-de-concert/">
 <link rel="alternate" hreflang="en" href="https://quentinperry.github.io/guide-de-concert/?lang=en">
@@ -398,7 +407,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
 
 /* Langue */
 .lang-btn {
-  position: absolute; z-index: 2; top: 12px; right: max(16px, env(safe-area-inset-right, 0px));
+  position: absolute; z-index: 2; top: calc(12px + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
   font-family: var(--font-ui); font-size: .72rem; font-weight: 700; letter-spacing: .12em;
   padding: .5rem .75rem; border-radius: 999px; cursor: pointer;
   border: 1px solid rgba(238, 231, 215, .45); color: var(--ink);
