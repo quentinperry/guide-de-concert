@@ -17,5 +17,5 @@ Version anglaise : https://quentinperry.github.io/guide-de-concert/en/ (redirige
 - `en/index.html` : raccourci `/en/` qui ouvre le guide en anglais.
 - `photo-concert-800.jpg`, `photo-concert-1600.jpg` : photo d'ouverture, en deux tailles (téléphone, bureau et écrans haute densité).
 - `rameau-la-nuit-partition.pdf` : partition du chœur participatif.
-- `icones/`, `favicon.ico`, `manifest.webmanifest` : icône de la web app (« M » doré) et nom affiché sur l'écran d'accueil (« Messe en ut »).
+- `icones/`, `favicon.ico`, `manifest.webmanifest` : icône de la web app (le chef au centre de la photo) et nom affiché sur l'écran d'accueil (« Messe en ut »).
 - `partage.jpg`, `partage-en.jpg` : images d'aperçu (1200 × 630) affichées quand on partage le lien, en français et en anglais.
