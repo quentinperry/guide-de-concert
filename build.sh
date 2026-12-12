@@ -10,6 +10,15 @@ SITE=https://quentinperry.github.io/guide-de-concert
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Le guide du spectateur de la Grande messe en ut mineur de Mozart, avec Bizet, Rutter et Rameau, par le chœur et l'orchestre de l'Académie du Palais royal.">
 <meta name="theme-color" content="#080706">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Messe en ut">
+<meta name="application-name" content="Messe en ut">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="canonical" href="$SITE/">
 <link rel="alternate" hreflang="fr" href="$SITE/">
 <link rel="alternate" hreflang="en" href="$SITE/?lang=en">

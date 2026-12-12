@@ -375,7 +375,7 @@ footer.end details[open] summary { margin-bottom: .75rem; }
 
 /* Langue */
 .lang-btn {
-  position: absolute; z-index: 2; top: 12px; right: max(16px, env(safe-area-inset-right, 0px));
+  position: absolute; z-index: 2; top: calc(12px + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
   font-family: var(--font-ui); font-size: .72rem; font-weight: 700; letter-spacing: .12em;
   padding: .5rem .75rem; border-radius: 999px; cursor: pointer;
   border: 1px solid rgba(238, 231, 215, .45); color: var(--ink);
