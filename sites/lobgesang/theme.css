@@ -43,10 +43,6 @@
 .orig { font-family: var(--font-ui); font-size: .78rem; color: var(--muted); line-height: 1.5; }
 .orig i { color: var(--ink); }
 
-/* Petits téléphones : les cinq onglets tiennent sur une ligne */
-@media (max-width: 26rem) { .toc a { font-size: .72rem; letter-spacing: 0; padding-inline: .1rem; } }
-@media (max-width: 22rem) { .toc a { font-size: .64rem; } .hero .sub { letter-spacing: .12em; } }
-
 /* Hisaishi : titre japonais et mots à reconnaître */
 .jp { font-size: 1.05rem; color: var(--muted); }
 .words { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; }

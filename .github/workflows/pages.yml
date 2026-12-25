@@ -9,6 +9,15 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - '.github/workflows/pages.yml'
+  # Sur une PR : build et tests seulement, sans déploiement.
+  pull_request:
+    branches: [main]
+    paths:
+      - 'shared/**'
+      - 'sites/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -17,7 +26,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # Un groupe par PR, pour qu'une vérification n'annule jamais un déploiement.
+  group: ${{ github.event_name == 'pull_request' && format('verification-{0}', github.ref) || 'pages' }}
   cancel-in-progress: true
 
 jobs:
@@ -35,12 +45,15 @@ jobs:
       - name: Exécuter les tests
         run: python3 -m unittest discover -s tests -v
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: _site
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

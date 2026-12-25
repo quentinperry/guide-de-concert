@@ -104,16 +104,20 @@ class BuildTests(unittest.TestCase):
         self.assertIn("/lobgesang/", paths)
 
     def test_home_redirects_to_the_only_active_guide(self):
+        # Le guide actif est lu dans les site.json : changer de programme ne demande pas de modifier ce test.
         active = [config for config in self.configs.values() if config["active"]]
-        self.assertEqual([config["name"] for config in active], ["lobgesang"])
+        self.assertEqual(len(active), 1)
+        path = active[0]["urlPath"].strip("/")
         french = (self.output / "index.html").read_text(encoding="utf-8")
         english = (self.output / "en/index.html").read_text(encoding="utf-8")
-        self.assertIn('content="0; url=lobgesang/"', french)
-        self.assertIn('content="0; url=../lobgesang/en/"', english)
-        self.assertIn("lobgesang/en/", french)
+        self.assertIn(f'content="0; url={path}/"', french)
+        self.assertIn(f'content="0; url=../{path}/en/"', english)
+        self.assertIn(f"{path}/en/", french)
         self.assertNotIn("window.GUIDE_CONFIG =", french)
-        self.assertTrue((self.output / "mozart/index.html").is_file())
-        self.assertTrue((self.output / "mozart/en/index.html").is_file())
+        for config in self.configs.values():
+            guide = self.output / config["urlPath"].strip("/")
+            self.assertTrue((guide / "index.html").is_file())
+            self.assertTrue((guide / "en/index.html").is_file())
 
     def test_active_guide_selection_rejects_zero_or_multiple(self):
         with self.assertRaises(ValueError):
