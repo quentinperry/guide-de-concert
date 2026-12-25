@@ -7,6 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scripts.build import select_active
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -62,7 +64,7 @@ class BuildTests(unittest.TestCase):
             required.update(candidate.strip().split()[0] for candidate in hero_srcset.split(","))
             for asset in required:
                 self.assertTrue((page.parent / asset).is_file(), f"{name}: {asset}")
-        self.assertTrue((self.output / "rameau-la-nuit-partition.pdf").is_file())
+        self.assertTrue((self.output / "mozart/rameau-la-nuit-partition.pdf").is_file())
 
     def test_title_is_in_head_and_scripts_are_configured(self):
         for name, config in self.configs.items():
@@ -93,11 +95,39 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(manifest["start_url"], "./")
             self.assertEqual(len(manifest["icons"]), 3)
 
-    def test_urls_are_unique(self):
+    def test_urls_are_unique_and_dedicated(self):
         paths = [config["urlPath"] for config in self.configs.values()]
         self.assertEqual(len(paths), len(set(paths)))
-        self.assertIn("/", paths)
+        self.assertNotIn("/", paths)
+        self.assertNotIn("/en/", paths)
+        self.assertIn("/mozart/", paths)
         self.assertIn("/lobgesang/", paths)
+
+    def test_home_redirects_to_the_only_active_guide(self):
+        active = [config for config in self.configs.values() if config["active"]]
+        self.assertEqual([config["name"] for config in active], ["lobgesang"])
+        french = (self.output / "index.html").read_text(encoding="utf-8")
+        english = (self.output / "en/index.html").read_text(encoding="utf-8")
+        self.assertIn('content="0; url=lobgesang/"', french)
+        self.assertIn('content="0; url=../lobgesang/en/"', english)
+        self.assertIn("lobgesang/en/", french)
+        self.assertNotIn("window.GUIDE_CONFIG =", french)
+        self.assertTrue((self.output / "mozart/index.html").is_file())
+        self.assertTrue((self.output / "mozart/en/index.html").is_file())
+
+    def test_active_guide_selection_rejects_zero_or_multiple(self):
+        with self.assertRaises(ValueError):
+            select_active([{"name": "a", "active": False}])
+        with self.assertRaises(ValueError):
+            select_active([
+                {"name": "a", "active": True},
+                {"name": "b", "active": True},
+            ])
+        selected = select_active([
+            {"name": "a", "active": False},
+            {"name": "b", "active": True},
+        ])
+        self.assertEqual(selected["name"], "b")
 
     def test_javascript_syntax(self):
         node = shutil.which("node")

@@ -4,7 +4,8 @@ Ce dépôt génère des guides de spectateur statiques, bilingues et autonomes. 
 
 Sites publiés :
 
-- [Grande messe en ut mineur](https://quentinperry.github.io/guide-de-concert/) à `/` ;
+- [Accueil](https://quentinperry.github.io/guide-de-concert/) : redirige vers l’unique programme ayant `active: true`, actuellement Lobgesang ;
+- [Grande messe en ut mineur](https://quentinperry.github.io/guide-de-concert/mozart/) à `/mozart/` ;
 - [Lobgesang et Joe Hisaishi](https://quentinperry.github.io/guide-de-concert/lobgesang/) à `/lobgesang/`.
 
 ## Architecture
@@ -13,7 +14,7 @@ Sites publiés :
 shared/                  Socle commun, ne contient aucun texte de concert
 ├── css/guide.css        Mise en page et composants
 ├── js/guide.js          Language, mode salle, navigation et lexique
-└── templates/           Page, hero, navigation, playlist, footer, dock, redirection EN
+└── templates/           Page, hero, navigation, playlist, footer, dock et redirections
 
 sites/
 ├── _modele/             Point de départ pour un nouveau guide, ignoré par le build
@@ -50,7 +51,7 @@ Le résultat est écrit dans `dist/`, qui est ignoré par Git. Pour prévisualis
 python3 -m http.server 8000 --directory dist
 ```
 
-Puis ouvrir `http://localhost:8000/` et `http://localhost:8000/lobgesang/`.
+Puis ouvrir `http://localhost:8000/` pour suivre la redirection active, `http://localhost:8000/mozart/` et `http://localhost:8000/lobgesang/` pour les guides dédiés.
 
 Commandes utiles :
 
@@ -59,14 +60,15 @@ python3 scripts/build.py --site grande-messe
 python3 scripts/build.py --output /tmp/guides-preview
 ```
 
-Le build échoue si un asset local manque, si une ancre ou une cible de navigation est absente, si un identifiant est dupliqué, si un placeholder n’est pas résolu ou si un script généré est invalide.
+Le build échoue si un asset local manque, si une ancre ou une cible de navigation est absente, si un identifiant est dupliqué, si un placeholder n’est pas résolu, si un script généré est invalide ou si le nombre de guides ayant `active: true` n’est pas exactement égal à un.
 
 ## Créer un nouveau guide
 
 1. Copier `sites/_modele/` vers `sites/nom-du-concert/`.
 2. Dans `site.json`, définir notamment :
    - `name` : identique au nom du dossier ;
-   - `urlPath` : URL publique, par exemple `/nom-du-concert/` ;
+   - `active` : `true` uniquement pour le programme à afficher depuis `/`, `false` pour tous les autres ;
+   - `urlPath` : URL publique dédiée, par exemple `/nom-du-concert/` ;
    - `baseUrl` : origine du site GitHub Pages ;
    - les métadonnées FR/EN, le hero, la navigation, la playlist et le footer ;
    - `js.storagePrefix` : préfixe unique pour ne pas partager le `localStorage` avec un autre guide ;
@@ -75,7 +77,7 @@ Le build échoue si un asset local manque, si une ancre ou une cible de navigati
 4. Adapter `theme.css` et ajouter les images dans `assets/`. Le build copie tout ce dossier sans liste à maintenir.
 5. Construire et tester. Le nouveau guide est ensuite découvert automatiquement grâce à son `site.json`.
 
-`urlPath: "/"` est réservé au guide principal. Chaque autre guide utilise un préfixe distinct, par exemple `/lobgesang/`.
+Chaque guide utilise une `urlPath` dédiée. `/` et `/en/` sont réservés aux redirections vers l’unique guide ayant `active: true`. Pour changer de programme actif, passer l’ancien guide à `false` et le nouveau à `true` ; le build refuse zéro ou plusieurs guides actifs. Les adresses `/?lang=en` et `/#en` sont également redirigées vers la version anglaise du guide actif.
 
 ## Modifier un guide existant
 
@@ -97,4 +99,4 @@ Le workflow `.github/workflows/pages.yml` s’exécute sur `main` pour toute mod
 3. exécute les tests ;
 4. déploie uniquement `_site` avec GitHub Pages.
 
-Les anciennes URL `/`, `/en/`, `/lobgesang/` et `/lobgesang/en/` sont conservées. Les fichiers `index.html` générés ne sont plus commités : ils sont produits à chaque build.
+Le build génère `/` et `/en/` comme redirections vers le guide actif, puis chaque guide à son URL dédiée avec sa variante `/en/`. Les fichiers `index.html` générés ne sont plus commités : ils sont produits à chaque build.

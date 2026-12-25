@@ -1,5 +1,6 @@
 {
   "name": "lobgesang",
+  "active": true,
   "urlPath": "/lobgesang/",
   "baseUrl": "https://quentinperry.github.io/guide-de-concert",
   "title": "Guide du Lobgesang",
