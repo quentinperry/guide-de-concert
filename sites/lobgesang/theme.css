@@ -1,0 +1,54 @@
+/* Palette et variantes du guide Lobgesang. */
+:root {
+  --bg: #0A060C;
+  --surface: #170F1A;
+  --ink: #F1E8E4;
+  --muted: #AFA0AC;
+  --rule: #35263A;
+  --gold: #D9B56B;
+  --violet: #B48CF0;
+  --red: #F0584C;
+  --rose: #E86AA6;
+  --amber: #EDB13E;}
+/* Mode salle : texte ambré très peu lumineux, pour ne pas éblouir les voisins. */
+:root[data-salle] {
+  --bg: #000; --surface: #070605; --ink: #9A8968; --muted: #675B48; --rule: #1C1813;
+  --gold: #9E7F49; --violet: #85667A; --red: #8A5A48; --rose: #8F5F55; --amber: #957446;
+}
+
+:root {
+  --hero-aspect: 1600 / 1066;
+  --hero-columns: minmax(0, 760px) minmax(24rem, 1fr);
+  --lang-btn-bg: rgba(10, 6, 12, .55);
+}
+@media (min-width: 960px) {
+  .hero .hero-text h1 { font-size: clamp(2.9rem, 4.6vw, 4.2rem); }
+  .hero .hero-text .sub { font-size: 1.05rem; letter-spacing: .16em; }
+}
+.hero h1 { font-size: clamp(2.6rem, 12.5vw, 5.2rem); letter-spacing: .04em; font-weight: 400; line-height: 1; }
+.prog li:nth-child(1) .n { color: var(--violet); }
+.prog li:nth-child(2) .n { color: var(--rose); }
+.dates li:nth-child(1) time { color: var(--violet); }
+.dates li:nth-child(2) time { color: var(--red); }
+
+/* Petits téléphones : les cinq onglets tiennent sur une ligne */
+@media (max-width: 26rem) { .toc a { font-size: .72rem; letter-spacing: 0; padding-inline: .1rem; } }
+@media (max-width: 22rem) { .toc a { font-size: .64rem; } .hero .sub { letter-spacing: .12em; } }
+
+/* Paroles chantées : qui chante, puis le texte */
+.poem p, .bi p { overflow-wrap: anywhere; }
+.who { display: block; font-family: var(--font-ui); font-style: normal; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+.bi .fr .who { visibility: hidden; }
+@media (max-width: 34rem) { .bi .fr .who { display: none; } }
+.orig { font-family: var(--font-ui); font-size: .78rem; color: var(--muted); line-height: 1.5; }
+.orig i { color: var(--ink); }
+
+/* Petits téléphones : les cinq onglets tiennent sur une ligne */
+@media (max-width: 26rem) { .toc a { font-size: .72rem; letter-spacing: 0; padding-inline: .1rem; } }
+@media (max-width: 22rem) { .toc a { font-size: .64rem; } .hero .sub { letter-spacing: .12em; } }
+
+/* Hisaishi : titre japonais et mots à reconnaître */
+.jp { font-size: 1.05rem; color: var(--muted); }
+.words { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; }
+.words dt { font-style: italic; color: var(--gold); }
+.words dd { margin: 0; }

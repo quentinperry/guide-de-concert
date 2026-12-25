@@ -1,8 +1,14 @@
-name: Publier le guide
+name: Publier les guides
 
 on:
   push:
     branches: [main]
+    paths:
+      - 'shared/**'
+      - 'sites/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -15,28 +21,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Vérifier le JavaScript commun
+        run: node --check shared/js/guide.js
+      - name: Construire et valider les sites
+        run: python3 scripts/build.py --output _site
+      - name: Exécuter les tests
+        run: python3 -m unittest discover -s tests -v
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Construire le site
-        run: |
-          sh build.sh
-          mkdir _site
-          cp index.html photo-concert-800.jpg photo-concert-1600.jpg partage.jpg partage-en.jpg rameau-la-nuit-partition.pdf _site/
-          cp -r en icones favicon.ico manifest.webmanifest _site/
-          # Guide du Lobgesang (Cirque d'Hiver, 2027), site autonome publié sous /lobgesang/
-          cd lobgesang
-          sh build.sh
-          mkdir ../_site/lobgesang
-          cp index.html photo-concert-800.jpg photo-concert-1600.jpg partage.jpg partage-en.jpg ../_site/lobgesang/
-          cp -r en icones favicon.ico manifest.webmanifest ../_site/lobgesang/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

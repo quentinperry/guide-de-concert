@@ -1,0 +1,152 @@
+{
+  "name": "nouveau-concert",
+  "urlPath": "/nouveau-concert/",
+  "baseUrl": "https://quentinperry.github.io/guide-de-concert",
+  "title": "Titre du guide",
+  "description": "Description française du guide pour les moteurs de recherche.",
+  "themeColor": "#080706",
+  "appName": "Nom court",
+  "appNameEn": "Short name",
+  "redirectTextColor": "#EEE7D7",
+  "redirectAccentColor": "#D9B56B",
+  "manifest": {
+    "name": "Nom complet du guide",
+    "short_name": "Nom court",
+    "id": null,
+    "background_color": "#080706",
+    "theme_color": "#080706"
+  },
+  "meta": {
+    "ogSiteName": "Académie du Palais royal",
+    "fr": {
+      "locale": "fr_FR",
+      "title": "Titre français pour le partage",
+      "description": "Description française pour le partage.",
+      "image": "partage.jpg",
+      "imageAlt": "Texte alternatif de l’image de partage française."
+    },
+    "en": {
+      "locale": "en_GB",
+      "title": "English sharing title",
+      "description": "English sharing description.",
+      "image": "partage-en.jpg",
+      "imageAlt": "Alt text for the English sharing image.",
+      "redirectTitle": "English guide title",
+      "redirectDescription": "English meta description."
+    }
+  },
+  "hero": {
+    "image": {
+      "src": "photo-concert-1600.jpg",
+      "srcset": "photo-concert-800.jpg 800w, photo-concert-1600.jpg 1600w",
+      "sizes": "(min-width: 960px) 820px, 100vw",
+      "width": 1600,
+      "height": 1062,
+      "alt": "Description de la photo du concert."
+    },
+    "fr": {
+      "title": "TITRE",
+      "subtitle": "Sous-titre français",
+      "withHtml": "Interprètes et œuvres<strong>Nom, direction</strong>",
+      "ticketLabel": "Réserver vos places",
+      "ticketUrl": "https://example.org/billetterie"
+    },
+    "en": {
+      "title": "TITLE",
+      "subtitle": "English subtitle",
+      "withHtml": "Performers and works<strong>Name, conductor</strong>",
+      "ticketLabel": "Book tickets",
+      "ticketUrl": "https://example.org/billetterie"
+    }
+  },
+  "nav": {
+    "fr": [
+      {"href": "#programme", "targets": "programme", "label": "Programme"},
+      {"href": "#ecoute", "targets": "ecoute", "label": "Écoute"},
+      {"href": "#lexique", "targets": "lexique", "label": "Lexique", "hideSalle": true}
+    ],
+    "en": [
+      {"href": "#programme-en", "targets": "programme-en", "label": "Programme"},
+      {"href": "#ecoute-en", "targets": "ecoute-en", "label": "Listening"},
+      {"href": "#lexique-en", "targets": "lexique-en", "label": "Glossary", "hideSalle": true}
+    ]
+  },
+  "playlist": {
+    "spotifyUrl": "https://open.spotify.com/",
+    "deezerUrl": "https://www.deezer.com/",
+    "fr": {
+      "title": "La playlist du concert",
+      "programmeDescription": "Les œuvres à écouter avant le concert.",
+      "footerDescription": "Réécouter la musique du concert.",
+      "ariaLabel": "Écouter la playlist"
+    },
+    "en": {
+      "title": "The concert playlist",
+      "programmeDescription": "Works to listen to before the concert.",
+      "footerDescription": "Listen again to the music of the concert.",
+      "ariaLabel": "Listen to the playlist"
+    }
+  },
+  "footer": {
+    "fr": {
+      "datesSummary": "Dates et accès",
+      "dates": [],
+      "linksSummary": "Pour aller plus loin",
+      "links": [],
+      "colophonHtml": "Crédits du guide en français."
+    },
+    "en": {
+      "datesSummary": "Dates and access",
+      "dates": [],
+      "linksSummary": "Useful links",
+      "links": [],
+      "colophonHtml": "Guide credits in English."
+    }
+  },
+  "js": {
+    "storagePrefix": "nouveau-concert-",
+    "ui": {
+      "fr": {
+        "on": "☀",
+        "onLabel": "Quitter le mode salle",
+        "off": "☾ Mode salle",
+        "offLabel": "Écran très sombre pour lire pendant le concert",
+        "next": "Suivant",
+        "prev": "Morceau précédent",
+        "nextLabel": "Morceau suivant",
+        "start": "Début du concert"
+      },
+      "en": {
+        "on": "☀",
+        "onLabel": "Exit concert mode",
+        "off": "☾ Concert mode",
+        "offLabel": "Very dark screen for reading during the concert",
+        "next": "Next",
+        "prev": "Previous piece",
+        "nextLabel": "Next piece",
+        "start": "Start of the concert"
+      }
+    },
+    "steps": {
+      "extrasBefore": [],
+      "extrasAfter": [],
+      "chips": "all"
+    },
+    "tracking": {
+      "sections": "section[id^=\"ecoute\"]",
+      "continuousChipState": true,
+      "stripLabel": {
+        "fr": "Morceaux du concert",
+        "en": "Pieces in the concert"
+      }
+    },
+    "glossary": {
+      "patterns": {
+        "fr": {},
+        "en": {}
+      },
+      "skip": "h1, h2, h3, a, .tag, .sec-label, .where, .bi, .poem, .prog .t, .part-title, summary, .lex, button, .term",
+      "once": {}
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<header class="hero">
+  <button class="lang-btn" id="lang-toggle" type="button" aria-label="Read in English" lang="en">EN</button>
+  <div class="hero-photo">
+    <img src="{{image_src}}" srcset="{{image_srcset}}" sizes="{{image_sizes}}" width="{{image_width}}" height="{{image_height}}" alt="{{image_alt}}">
+  </div>
+  <div class="hero-text wrap" data-lang="fr">
+    <h1>{{fr_title}}</h1>
+    <p class="sub">{{fr_subtitle}}</p>
+    <span class="gold-rule" aria-hidden="true"></span>
+    <p class="with">{{fr_with}}</p>
+    <a class="ticket" href="{{fr_ticket_url}}" target="_blank" rel="noopener">{{fr_ticket_label}}<span aria-hidden="true">→</span></a>
+  </div>
+  <div class="hero-text wrap" data-lang="en" lang="en" hidden>
+    <h1>{{en_title}}</h1>
+    <p class="sub">{{en_subtitle}}</p>
+    <span class="gold-rule" aria-hidden="true"></span>
+    <p class="with">{{en_with}}</p>
+    <a class="ticket" href="{{en_ticket_url}}" target="_blank" rel="noopener">{{en_ticket_label}}<span aria-hidden="true">→</span></a>
+  </div>
+</header>
