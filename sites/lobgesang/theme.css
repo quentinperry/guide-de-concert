@@ -42,6 +42,8 @@
 @media (max-width: 34rem) { .bi .fr .who { display: none; } }
 .orig { font-family: var(--font-ui); font-size: .78rem; color: var(--muted); line-height: 1.5; }
 .orig i { color: var(--ink); }
+/* Résumés et comparaisons : du texte à lire, pas des paroles chantées */
+.poem.sense { font-style: normal; }
 
 /* Hisaishi : titre japonais et mots à reconnaître */
 .jp { font-size: 1.05rem; color: var(--muted); }
