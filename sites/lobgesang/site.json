@@ -1,0 +1,389 @@
+{
+  "name": "lobgesang",
+  "urlPath": "/lobgesang/",
+  "baseUrl": "https://quentinperry.github.io/guide-de-concert",
+  "title": "Guide du Lobgesang",
+  "description": "Le guide du spectateur du Lobgesang de Mendelssohn et des musiques de films de Joe Hisaishi, par le chœur et l'orchestre de l'Académie du Palais royal au Cirque d'Hiver.",
+  "themeColor": "#0A060C",
+  "appName": "Lobgesang",
+  "appNameEn": "Lobgesang",
+  "redirectTextColor": "#F1E8E4",
+  "redirectAccentColor": "#D9B56B",
+  "manifest": {
+    "name": "Mendelssohn et Hisaishi au Cirque d'Hiver : le guide du spectateur",
+    "short_name": "Lobgesang",
+    "id": "/guide-de-concert/lobgesang/",
+    "background_color": "#0A060C",
+    "theme_color": "#0A060C"
+  },
+  "meta": {
+    "ogSiteName": "Académie du Palais royal",
+    "fr": {
+      "locale": "fr_FR",
+      "title": "Mendelssohn et Hisaishi au Cirque d'Hiver : le guide du spectateur",
+      "description": "Les clés pour écouter le concert : le Lobgesang morceau par morceau, les paroles, les chansons de Totoro et de Ponyo, un lexique. 25 mai et 3 juin 2027, Paris.",
+      "image": "partage.jpg",
+      "imageAlt": "LOBGESANG, Mendelssohn et Joe Hisaishi. Le chœur et l'orchestre de l'Académie du Palais royal sur la piste du Cirque d'Hiver."
+    },
+    "en": {
+      "locale": "en_GB",
+      "title": "Mendelssohn and Hisaishi at the Cirque d'Hiver: the audience guide",
+      "description": "Everything you need to enjoy the concert: the Lobgesang piece by piece, the words, the songs from Totoro and Ponyo, and a glossary. 25 May and 3 June 2027, Paris.",
+      "image": "partage-en.jpg",
+      "imageAlt": "LOBGESANG, Mendelssohn and Joe Hisaishi. The choir and orchestra of the Académie du Palais royal in the ring of the Cirque d'Hiver.",
+      "redirectTitle": "Lobgesang: audience guide",
+      "redirectDescription": "The audience guide to Mendelssohn's Lobgesang and Joe Hisaishi's film music, performed by the choir and orchestra of the Académie du Palais royal at the Cirque d'Hiver."
+    }
+  },
+  "hero": {
+    "image": {
+      "src": "photo-concert-1600.jpg",
+      "srcset": "photo-concert-800.jpg 800w, photo-concert-1600.jpg 1600w",
+      "sizes": "(min-width: 960px) 820px, 100vw",
+      "width": 1600,
+      "height": 1066,
+      "alt": "Le chœur et l'orchestre de l'Académie du Palais royal sur la piste du Cirque d'Hiver, devant le rideau rouge, entourés par le public"
+    },
+    "fr": {
+      "title": "LOBGESANG",
+      "subtitle": "Mendelssohn, Symphonie n° 2",
+      "withHtml": "Joe Hisaishi, <i>musiques de films</i><br>Au Cirque d'Hiver, Paris<strong>Jean-Philippe Sarcos, direction</strong>",
+      "ticketLabel": "Réserver vos places",
+      "ticketUrl": "https://my.weezevent.com/symphonie-lobgesang"
+    },
+    "en": {
+      "title": "LOBGESANG",
+      "subtitle": "Mendelssohn, Symphony No. 2",
+      "withHtml": "Joe Hisaishi, <i>film music</i><br>Cirque d'Hiver, Paris<strong>Jean-Philippe Sarcos, conductor</strong>",
+      "ticketLabel": "Book tickets",
+      "ticketUrl": "https://my.weezevent.com/symphonie-lobgesang"
+    }
+  },
+  "nav": {
+    "fr": [
+      {
+        "href": "#mendelssohn",
+        "targets": "mendelssohn ecoute",
+        "label": "Mendelssohn"
+      },
+      {
+        "href": "#hisaishi",
+        "targets": "hisaishi",
+        "label": "Hisaishi"
+      },
+      {
+        "href": "#cirque",
+        "targets": "cirque",
+        "label": "Le lieu",
+        "hideSalle": true
+      },
+      {
+        "href": "#interpretes",
+        "targets": "interpretes",
+        "label": "Artistes",
+        "hideSalle": true
+      },
+      {
+        "href": "#lexique",
+        "targets": "lexique",
+        "label": "Lexique",
+        "hideSalle": true
+      }
+    ],
+    "en": [
+      {
+        "href": "#mendelssohn-en",
+        "targets": "mendelssohn-en ecoute-en",
+        "label": "Mendelssohn"
+      },
+      {
+        "href": "#hisaishi-en",
+        "targets": "hisaishi-en",
+        "label": "Hisaishi"
+      },
+      {
+        "href": "#cirque-en",
+        "targets": "cirque-en",
+        "label": "Venue",
+        "hideSalle": true
+      },
+      {
+        "href": "#interpretes-en",
+        "targets": "interpretes-en",
+        "label": "Artists",
+        "hideSalle": true
+      },
+      {
+        "href": "#lexique-en",
+        "targets": "lexique-en",
+        "label": "Glossary",
+        "hideSalle": true
+      }
+    ]
+  },
+  "playlist": {
+    "spotifyUrl": "https://open.spotify.com/playlist/73cT0lNk7tm9PV46lS5DNn",
+    "deezerUrl": "https://link.deezer.com/s/35l16tZevGIzRZGlesqIf",
+    "fr": {
+      "title": "La playlist du concert",
+      "programmeDescription": "Les œuvres de ce soir, à écouter avant de venir ou en rentrant. La symphonie y est chantée en allemand, sa langue d'origine.",
+      "footerDescription": "Prolongez la soirée chez vous en réécoutant la musique du concert.",
+      "ariaLabel": "Écouter la playlist"
+    },
+    "en": {
+      "title": "The concert playlist",
+      "programmeDescription": "Tonight's works, to listen to before you come or on your way home. On the playlist, the symphony is sung in its original German.",
+      "footerDescription": "Carry the evening home and listen again to the music of the concert.",
+      "ariaLabel": "Listen to the playlist"
+    }
+  },
+  "footer": {
+    "fr": {
+      "datesSummary": "Dates et accès",
+      "dates": [
+        {
+          "datetime": "2027-05-25T21:00",
+          "label": "Mardi 25 mai 2027, 21 h",
+          "place": "Cirque d'Hiver Bouglione",
+          "lines": [
+            "110, rue Amelot, 75011 Paris"
+          ]
+        },
+        {
+          "datetime": "2027-06-03T21:00",
+          "label": "Jeudi 3 juin 2027, 21 h",
+          "place": "Cirque d'Hiver Bouglione",
+          "lines": [
+            "110, rue Amelot, 75011 Paris"
+          ]
+        },
+        {
+          "place": "À savoir",
+          "lines": [
+            "Ouverture des portes trois quarts d'heure avant le concert. Placement libre dans chaque catégorie. Accessible aux personnes à mobilité réduite."
+          ]
+        }
+      ],
+      "linksSummary": "Pour aller plus loin",
+      "links": [
+        {
+          "placeHtml": "L'Académie chante le choral du <em>Lobgesang</em>",
+          "url": "https://www.youtube.com/watch?v=pxJCv1vUqAw",
+          "label": "Vidéo sur YouTube"
+        },
+        {
+          "placeHtml": "Billetterie",
+          "url": "https://my.weezevent.com/symphonie-lobgesang",
+          "label": "my.weezevent.com/symphonie-lobgesang"
+        },
+        {
+          "placeHtml": "L'Académie du Palais royal",
+          "url": "https://academie-de-musique.com",
+          "label": "academie-de-musique.com"
+        }
+      ],
+      "colophonHtml": "Guide du spectateur réalisé pour le chœur et l'orchestre de l'Académie du Palais royal, sous la direction de Jean-Philippe Sarcos. Paroles françaises du <em>Lobgesang</em> : Jules Forest."
+    },
+    "en": {
+      "datesSummary": "Dates and access",
+      "dates": [
+        {
+          "datetime": "2027-05-25T21:00",
+          "label": "Tuesday 25 May 2027, 9 pm",
+          "place": "Cirque d'Hiver Bouglione",
+          "lines": [
+            "110, rue Amelot, 75011 Paris"
+          ]
+        },
+        {
+          "datetime": "2027-06-03T21:00",
+          "label": "Thursday 3 June 2027, 9 pm",
+          "place": "Cirque d'Hiver Bouglione",
+          "lines": [
+            "110, rue Amelot, 75011 Paris"
+          ]
+        },
+        {
+          "place": "Good to know",
+          "lines": [
+            "Doors open 45 minutes before the concert. Unreserved seating within each price category. Accessible to people with reduced mobility."
+          ]
+        }
+      ],
+      "linksSummary": "Further",
+      "links": [
+        {
+          "placeHtml": "The Académie sings the chorale from the <em>Lobgesang</em>",
+          "url": "https://www.youtube.com/watch?v=pxJCv1vUqAw",
+          "label": "Video on YouTube"
+        },
+        {
+          "placeHtml": "Tickets",
+          "url": "https://my.weezevent.com/symphonie-lobgesang",
+          "label": "my.weezevent.com/symphonie-lobgesang"
+        },
+        {
+          "placeHtml": "Académie du Palais royal",
+          "url": "https://academie-de-musique.com",
+          "label": "academie-de-musique.com"
+        }
+      ],
+      "colophonHtml": "Audience guide for the choir and orchestra of the Académie du Palais royal, conducted by Jean-Philippe Sarcos. French words of the <em>Lobgesang</em>: Jules Forest. Free English translation."
+    }
+  },
+  "js": {
+    "ui": {
+      "fr": {
+        "on": "☀",
+        "onLabel": "Quitter le mode salle",
+        "off": "☾ Mode salle",
+        "offLabel": "Écran très sombre pour lire pendant le concert",
+        "next": "Suivant",
+        "prev": "Morceau précédent",
+        "nextLabel": "Morceau suivant",
+        "start": "Début du concert"
+      },
+      "en": {
+        "on": "☀",
+        "onLabel": "Exit concert mode",
+        "off": "☾ Concert mode",
+        "offLabel": "Very dark screen for reading during the concert",
+        "next": "Next",
+        "prev": "Previous piece",
+        "nextLabel": "Next piece",
+        "start": "Start of the concert"
+      }
+    },
+    "glossary": {
+      "patterns": {
+        "fr": {
+          "A cappella": {
+            "source": "\\ba cappella\\b",
+            "flags": ""
+          },
+          "Air": {
+            "source": "\\bair\\b",
+            "flags": ""
+          },
+          "Cantate": {
+            "source": "\\b[Cc]antate\\b",
+            "flags": ""
+          },
+          "Choral": {
+            "source": "\\b[Cc]horals?\\b",
+            "flags": ""
+          },
+          "Fugue": {
+            "source": "\\b[Ff]ugues?\\b",
+            "flags": ""
+          },
+          "Lobgesang": {
+            "source": "\\bLobgesang\\b",
+            "flags": ""
+          },
+          "Majeur et mineur": {
+            "source": "\\bmineur\\b",
+            "flags": ""
+          },
+          "Motif": {
+            "source": "\\b[Mm]otif\\b",
+            "flags": ""
+          },
+          "Opus": {
+            "source": "\\bop\\.",
+            "flags": ""
+          },
+          "Pupitre": {
+            "source": "\\b[Pp]upitres?\\b",
+            "flags": ""
+          },
+          "Récitatif": {
+            "source": "\\b[Rr]écitatif",
+            "flags": ""
+          },
+          "Studio Ghibli": {
+            "source": "\\bstudio Ghibli\\b",
+            "flags": ""
+          },
+          "Symphonie-cantate": {
+            "source": "symphonie-cantate",
+            "flags": ""
+          }
+        },
+        "en": {
+          "A cappella": {
+            "source": "\\ba cappella\\b",
+            "flags": ""
+          },
+          "Aria": {
+            "source": "\\b[Aa]ria\\b",
+            "flags": ""
+          },
+          "Cantata": {
+            "source": "\\b[Cc]antata\\b",
+            "flags": ""
+          },
+          "Chorale": {
+            "source": "\\b[Cc]horales?\\b",
+            "flags": ""
+          },
+          "Fugue": {
+            "source": "\\b[Ff]ugues?\\b",
+            "flags": ""
+          },
+          "Lobgesang": {
+            "source": "\\bLobgesang\\b",
+            "flags": ""
+          },
+          "Major and minor": {
+            "source": "\\bminor\\b",
+            "flags": ""
+          },
+          "Motto": {
+            "source": "\\b[Mm]otto\\b",
+            "flags": ""
+          },
+          "Opus": {
+            "source": "\\bOp\\.",
+            "flags": ""
+          },
+          "Recitative": {
+            "source": "\\b[Rr]ecitative",
+            "flags": ""
+          },
+          "Section (part)": {
+            "source": "\\bsection\\b",
+            "flags": ""
+          },
+          "Studio Ghibli": {
+            "source": "\\bStudio Ghibli\\b",
+            "flags": ""
+          },
+          "Symphony-cantata": {
+            "source": "symphony-cantata",
+            "flags": ""
+          }
+        }
+      },
+      "skip": "h1, h2, h3, a, .tag, .orig, .words,  .sec-label, .where, .bi, .poem, .prog .t, .part-title, summary, .lex, button, .term",
+      "once": {
+        "Lobgesang": 1,
+        "Opus": 1
+      }
+    },
+    "storagePrefix": "lobgesang-",
+    "steps": {
+      "extrasBefore": [],
+      "extrasAfter": [],
+      "chips": "all"
+    },
+    "tracking": {
+      "sections": "section[id^=\"ecoute\"], section[id^=\"hisaishi\"]",
+      "continuousChipState": true,
+      "stripLabel": {
+        "fr": "Morceaux du concert",
+        "en": "Pieces in the concert"
+      }
+    }
+  }
+}

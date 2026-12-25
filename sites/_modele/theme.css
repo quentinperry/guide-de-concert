@@ -1,0 +1,20 @@
+/* Palette du nouveau guide. Les valeurs ci-dessous sont des exemples à remplacer. */
+:root {
+  --bg: #080706;
+  --surface: #13110F;
+  --ink: #EEE7D7;
+  --muted: #A69E90;
+  --rule: #2B2620;
+  --gold: #D9B56B;
+  --red: #E8513F;
+  --amber: #EDB13E;
+  --hero-aspect: 1600 / 1062;
+  --hero-columns: minmax(0, 820px) minmax(22rem, 1fr);
+  --lang-btn-bg: rgba(8, 7, 6, .55);
+}
+:root[data-salle] {
+  --bg: #000; --surface: #070605; --ink: #9A8968; --muted: #675B48; --rule: #1C1813;
+  --gold: #9E7F49; --red: #8A5A48; --amber: #957446;
+}
+
+/* Ajouter ici uniquement les variantes propres à ce concert. */

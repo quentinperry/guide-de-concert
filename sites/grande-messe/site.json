@@ -1,0 +1,498 @@
+{
+  "name": "grande-messe",
+  "urlPath": "/",
+  "baseUrl": "https://quentinperry.github.io/guide-de-concert",
+  "title": "Guide de la Grande messe",
+  "description": "Le guide du spectateur de la Grande messe en ut mineur de Mozart, avec Bizet, Rutter et Rameau, par le chœur et l'orchestre de l'Académie du Palais royal.",
+  "themeColor": "#080706",
+  "appName": "Messe en ut",
+  "appNameEn": "Mass in C",
+  "redirectTextColor": "#EEE7D7",
+  "redirectAccentColor": "#D9B56B",
+  "manifest": {
+    "name": "Mozart, Grande messe en ut mineur : le guide du spectateur",
+    "short_name": "Messe en ut",
+    "id": null,
+    "background_color": "#080706",
+    "theme_color": "#080706"
+  },
+  "meta": {
+    "ogSiteName": "Académie du Palais royal",
+    "fr": {
+      "locale": "fr_FR",
+      "title": "Mozart, Grande messe en ut mineur : le guide du spectateur",
+      "description": "Les clés pour écouter le concert : le programme, chaque mouvement de la messe, les paroles et un lexique. 10, 13, 16 et 18 décembre, Paris.",
+      "image": "partage.jpg",
+      "imageAlt": "MOZART, Grande messe en ut mineur. Jean-Philippe Sarcos dirige le chœur et l'orchestre de l'Académie du Palais royal."
+    },
+    "en": {
+      "locale": "en_GB",
+      "title": "Mozart, Great Mass in C minor: the audience guide",
+      "description": "Everything you need to enjoy the concert: the programme, each movement of the Mass, the words and a glossary. 10, 13, 16 and 18 December, Paris.",
+      "image": "partage-en.jpg",
+      "imageAlt": "MOZART, Great Mass in C minor. Jean-Philippe Sarcos conducts the choir and orchestra of the Académie du Palais royal.",
+      "redirectTitle": "Mass in C minor: audience guide",
+      "redirectDescription": "The audience guide to Mozart's Great Mass in C minor, with Bizet, Rutter and Rameau, performed by the choir and orchestra of the Académie du Palais royal."
+    }
+  },
+  "hero": {
+    "image": {
+      "src": "photo-concert-1600.jpg",
+      "srcset": "photo-concert-800.jpg 800w, photo-concert-1600.jpg 1600w",
+      "sizes": "(min-width: 960px) 820px, 100vw",
+      "width": 1600,
+      "height": 1062,
+      "alt": "Jean-Philippe Sarcos dirige le chœur et l'orchestre de l'Académie du Palais royal, face au public, sous les voûtes blanches et bleues d'une église"
+    },
+    "fr": {
+      "title": "MOZART",
+      "subtitle": "Grande messe en ut mineur",
+      "withHtml": "Bizet, <i>Symphonie « Roma »</i><br>Rutter, <i>Angels' Carol</i><br>Rameau, <i>La Nuit</i><strong>Jean-Philippe Sarcos, direction</strong>",
+      "ticketLabel": "Réserver vos places",
+      "ticketUrl": "https://my.weezevent.com/grande-messe-en-ut"
+    },
+    "en": {
+      "title": "MOZART",
+      "subtitle": "Great Mass in C minor",
+      "withHtml": "Bizet, <i>“Roma” Symphony</i><br>Rutter, <i>Angels' Carol</i><br>Rameau, <i>La Nuit</i><strong>Jean-Philippe Sarcos, conductor</strong>",
+      "ticketLabel": "Book tickets",
+      "ticketUrl": "https://my.weezevent.com/grande-messe-en-ut"
+    }
+  },
+  "nav": {
+    "fr": [
+      {
+        "href": "#bizet",
+        "targets": "bizet",
+        "label": "Bizet"
+      },
+      {
+        "href": "#mozart",
+        "targets": "mozart ecoute",
+        "label": "Mozart"
+      },
+      {
+        "href": "#rutter",
+        "targets": "rutter rameau",
+        "label": "Final"
+      },
+      {
+        "href": "#interpretes",
+        "targets": "interpretes",
+        "label": "Interprètes"
+      },
+      {
+        "href": "#lexique",
+        "targets": "lexique",
+        "label": "Lexique",
+        "hideSalle": true
+      }
+    ],
+    "en": [
+      {
+        "href": "#bizet-en",
+        "targets": "bizet-en",
+        "label": "Bizet"
+      },
+      {
+        "href": "#mozart-en",
+        "targets": "mozart-en ecoute-en",
+        "label": "Mozart"
+      },
+      {
+        "href": "#rutter-en",
+        "targets": "rutter-en rameau-en",
+        "label": "Finale"
+      },
+      {
+        "href": "#interpretes-en",
+        "targets": "interpretes-en",
+        "label": "Performers"
+      },
+      {
+        "href": "#lexique-en",
+        "targets": "lexique-en",
+        "label": "Glossary",
+        "hideSalle": true
+      }
+    ]
+  },
+  "playlist": {
+    "spotifyUrl": "https://open.spotify.com/playlist/65Jdo7KsGgc72XqpeLNszF",
+    "deezerUrl": "https://link.deezer.com/s/357XeWvppOJFd8Wla2B8I",
+    "fr": {
+      "title": "La playlist du concert",
+      "programmeDescription": "Les œuvres de ce soir, à écouter avant de venir ou en rentrant.",
+      "footerDescription": "Prolongez la soirée chez vous en réécoutant la musique du concert.",
+      "ariaLabel": "Écouter la playlist"
+    },
+    "en": {
+      "title": "The concert playlist",
+      "programmeDescription": "Tonight's works, to listen to before you come or on your way home.",
+      "footerDescription": "Carry the evening home and listen again to the music of the concert.",
+      "ariaLabel": "Listen to the playlist"
+    }
+  },
+  "footer": {
+    "fr": {
+      "datesSummary": "Dates et accès",
+      "dates": [
+        {
+          "datetime": "2026-12-10T21:00",
+          "label": "Jeudi 10 décembre, 21 h",
+          "place": "Église Saint-François-de-Sales",
+          "lines": [
+            "15-17, rue Ampère, 75017 Paris",
+            "Accès PMR : rampe sur la gauche"
+          ]
+        },
+        {
+          "datetime": "2026-12-13T15:00",
+          "label": "Dimanche 13 décembre, 15 h",
+          "place": "Église Saint-Honoré-d'Eylau",
+          "lines": [
+            "64 bis, avenue Raymond-Poincaré, 75116 Paris",
+            "Accès PMR : rampe sur la gauche"
+          ]
+        },
+        {
+          "datetime": "2026-12-16T21:00",
+          "label": "Mercredi 16 décembre, 21 h",
+          "place": "Église Saint-Sulpice",
+          "lines": [
+            "2, rue Palatine, 75006 Paris",
+            "Accès PMR : rampe"
+          ]
+        },
+        {
+          "datetime": "2026-12-18T21:00",
+          "label": "Vendredi 18 décembre, 21 h",
+          "place": "Église de la Sainte-Trinité",
+          "lines": [
+            "Place d'Estienne-d'Orves, 75009 Paris",
+            "Accès PMR : rampe au 3, rue de Cheverus"
+          ]
+        }
+      ],
+      "linksSummary": "Pour aller plus loin",
+      "links": [
+        {
+          "placeHtml": "Réécouter <em>La Nuit</em>",
+          "url": "https://youtu.be/Vel-9_wA_WQ",
+          "label": "Enregistrement sur YouTube"
+        },
+        {
+          "placeHtml": "Billetterie",
+          "url": "https://my.weezevent.com/grande-messe-en-ut",
+          "label": "my.weezevent.com/grande-messe-en-ut"
+        },
+        {
+          "placeHtml": "L'Académie du Palais royal",
+          "url": "https://academie-de-musique.com",
+          "label": "academie-de-musique.com"
+        }
+      ],
+      "colophonHtml": "Guide du spectateur réalisé pour le chœur et l'orchestre de l'Académie du Palais royal, sous la direction de Jean-Philippe Sarcos. Traductions libres du texte latin."
+    },
+    "en": {
+      "datesSummary": "Dates and access",
+      "dates": [
+        {
+          "datetime": "2026-12-10T21:00",
+          "label": "Thursday 10 December, 9 pm",
+          "place": "Église Saint-François-de-Sales",
+          "lines": [
+            "15-17, rue Ampère, 75017 Paris",
+            "Step-free access: ramp on the left"
+          ]
+        },
+        {
+          "datetime": "2026-12-13T15:00",
+          "label": "Sunday 13 December, 3 pm",
+          "place": "Église Saint-Honoré-d'Eylau",
+          "lines": [
+            "64 bis, avenue Raymond-Poincaré, 75116 Paris",
+            "Step-free access: ramp on the left"
+          ]
+        },
+        {
+          "datetime": "2026-12-16T21:00",
+          "label": "Wednesday 16 December, 9 pm",
+          "place": "Église Saint-Sulpice",
+          "lines": [
+            "2, rue Palatine, 75006 Paris",
+            "Step-free access: ramp"
+          ]
+        },
+        {
+          "datetime": "2026-12-18T21:00",
+          "label": "Friday 18 December, 9 pm",
+          "place": "Église de la Sainte-Trinité",
+          "lines": [
+            "Place d'Estienne-d'Orves, 75009 Paris",
+            "Step-free access: ramp at 3, rue de Cheverus"
+          ]
+        }
+      ],
+      "linksSummary": "Further",
+      "links": [
+        {
+          "placeHtml": "Listen to <em>La Nuit</em> again",
+          "url": "https://youtu.be/Vel-9_wA_WQ",
+          "label": "Recording on YouTube"
+        },
+        {
+          "placeHtml": "Tickets",
+          "url": "https://my.weezevent.com/grande-messe-en-ut",
+          "label": "my.weezevent.com/grande-messe-en-ut"
+        },
+        {
+          "placeHtml": "Académie du Palais royal",
+          "url": "https://academie-de-musique.com",
+          "label": "academie-de-musique.com"
+        }
+      ],
+      "colophonHtml": "Audience guide for the choir and orchestra of the Académie du Palais royal, conducted by Jean-Philippe Sarcos. Free translations of the Latin text."
+    }
+  },
+  "js": {
+    "ui": {
+      "fr": {
+        "on": "☀",
+        "onLabel": "Quitter le mode salle",
+        "off": "☾ Mode salle",
+        "offLabel": "Écran très sombre pour lire pendant le concert",
+        "next": "Suivant",
+        "prev": "Mouvement précédent",
+        "nextLabel": "Mouvement suivant",
+        "start": "Début du concert"
+      },
+      "en": {
+        "on": "☀",
+        "onLabel": "Exit concert mode",
+        "off": "☾ Concert mode",
+        "offLabel": "Very dark screen for reading during the concert",
+        "next": "Next",
+        "prev": "Previous movement",
+        "nextLabel": "Next movement",
+        "start": "Start of the concert"
+      }
+    },
+    "glossary": {
+      "patterns": {
+        "fr": {
+          "Ut": {
+            "source": "\\but\\b",
+            "flags": ""
+          },
+          "KV 427": {
+            "source": "KV 427",
+            "flags": ""
+          },
+          "Messe": {
+            "source": "\\b[Mm]esses?\\b",
+            "flags": ""
+          },
+          "Double chœur": {
+            "source": "[Dd]oubles? chœurs?",
+            "flags": ""
+          },
+          "Fugue": {
+            "source": "\\b[Ff]ugues?\\b",
+            "flags": ""
+          },
+          "Air": {
+            "source": "\\b[Aa]irs?\\b",
+            "flags": ""
+          },
+          "Vocalise": {
+            "source": "\\b[Vv]ocalises?\\b",
+            "flags": ""
+          },
+          "Cadence": {
+            "source": "\\b[Cc]adences?\\b",
+            "flags": ""
+          },
+          "Rythme pointé": {
+            "source": "[Rr]ythmes? pointés?",
+            "flags": ""
+          },
+          "Tutti": {
+            "source": "\\b[Tt]utti\\b",
+            "flags": ""
+          },
+          "Oratorio": {
+            "source": "\\b[Oo]ratorios?\\b",
+            "flags": ""
+          },
+          "Cantate": {
+            "source": "\\b[Cc]antates?\\b",
+            "flags": ""
+          },
+          "Trille": {
+            "source": "\\b[Tt]rilles?\\b",
+            "flags": ""
+          },
+          "Osanna": {
+            "source": "\\bOsanna\\b",
+            "flags": ""
+          },
+          "Imitation": {
+            "source": "\\b[Ii]mitation\\b",
+            "flags": ""
+          },
+          "Dissonance": {
+            "source": "\\b[Dd]issonances?\\b",
+            "flags": ""
+          },
+          "Demi-ton": {
+            "source": "\\b[Dd]emi-tons?\\b",
+            "flags": ""
+          },
+          "Majeur et mineur": {
+            "source": "(?<=Le )mineur\\b",
+            "flags": ""
+          },
+          "Tessiture": {
+            "source": "\\b[Tt]essitures?\\b",
+            "flags": ""
+          },
+          "Pupitre": {
+            "source": "\\b[Pp]upitres?\\b",
+            "flags": ""
+          },
+          "Prix de Rome": {
+            "source": "[Pp]rix de Rome",
+            "flags": ""
+          }
+        },
+        "en": {
+          "K. 427": {
+            "source": "K\\. 427",
+            "flags": ""
+          },
+          "Mass": {
+            "source": "\\bMass(?:es)?\\b",
+            "flags": ""
+          },
+          "Double choir": {
+            "source": "\\b[Dd]ouble (?:choir|chorus)(?:e?s)?\\b",
+            "flags": ""
+          },
+          "Fugue": {
+            "source": "\\b[Ff]ugues?\\b",
+            "flags": ""
+          },
+          "Aria": {
+            "source": "\\b[Aa]rias?\\b",
+            "flags": ""
+          },
+          "Run (vocalise)": {
+            "source": "\\bruns\\b",
+            "flags": ""
+          },
+          "Cadenza": {
+            "source": "\\b[Cc]adenzas?\\b",
+            "flags": ""
+          },
+          "Dotted rhythm": {
+            "source": "\\b[Dd]otted rhythms?\\b",
+            "flags": ""
+          },
+          "Tutti": {
+            "source": "\\b[Tt]utti\\b",
+            "flags": ""
+          },
+          "Oratorio": {
+            "source": "\\b[Oo]ratorios?\\b",
+            "flags": ""
+          },
+          "Cantata": {
+            "source": "\\b[Cc]antatas?\\b",
+            "flags": ""
+          },
+          "Trill": {
+            "source": "\\b[Tt]rills?\\b",
+            "flags": ""
+          },
+          "Osanna": {
+            "source": "\\bOsanna\\b",
+            "flags": ""
+          },
+          "Imitation": {
+            "source": "\\b[Ii]mitati(?:on|ve)\\b",
+            "flags": ""
+          },
+          "Dissonance": {
+            "source": "\\b[Dd]issonances?\\b",
+            "flags": ""
+          },
+          "Semitone": {
+            "source": "\\bsemitones?\\b",
+            "flags": ""
+          },
+          "Major and minor": {
+            "source": "\\bMinor(?= darkens)",
+            "flags": ""
+          },
+          "Range (tessitura)": {
+            "source": "(?<=same )range\\b",
+            "flags": ""
+          },
+          "Section (part)": {
+            "source": "(?<=pick a )section\\b",
+            "flags": ""
+          },
+          "Prix de Rome": {
+            "source": "Prix de Rome",
+            "flags": ""
+          }
+        }
+      },
+      "skip": "h1, h2, h3, a, .tag, .sec-label, .where, .bi, .poem, .prog .t, .part-title, summary, .lex, button, .term",
+      "once": {
+        "Messe": 1,
+        "Ut": 1,
+        "Mass": 1,
+        "Osanna": 1
+      }
+    },
+    "storagePrefix": "",
+    "steps": {
+      "extrasBefore": [
+        {
+          "id": "bizet",
+          "label": {
+            "fr": "Symphonie « Roma »",
+            "en": "“Roma” Symphony"
+          }
+        }
+      ],
+      "extrasAfter": [
+        {
+          "id": "rutter",
+          "label": {
+            "fr": "Angels' Carol",
+            "en": "Angels' Carol"
+          }
+        },
+        {
+          "id": "rameau",
+          "label": {
+            "fr": "Bis : La Nuit",
+            "en": "Encore: La Nuit"
+          }
+        }
+      ],
+      "chips": "movements"
+    },
+    "tracking": {
+      "sections": "section[id^=\"ecoute\"]",
+      "continuousChipState": false,
+      "stripLabel": {
+        "fr": "Mouvements de la messe",
+        "en": "Movements of the Mass"
+      }
+    }
+  }
+}

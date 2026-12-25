@@ -1,0 +1,47 @@
+/* Palette et variantes du guide Mozart. */
+:root {
+  --bg: #080706;
+  --surface: #13110F;
+  --ink: #EEE7D7;
+  --muted: #A69E90;
+  --rule: #2B2620;
+  --gold: #D9B56B;
+  --pink: #E5428C;
+  --red: #E8513F;
+  --orange: #EF7F2D;
+  --amber: #EDB13E;}
+/* Mode salle : texte ambré très peu lumineux, pour ne pas éblouir les voisins. */
+:root[data-salle] {
+  --bg: #000; --surface: #070605; --ink: #9A8968; --muted: #675B48; --rule: #1C1813;
+  --gold: #9E7F49; --pink: #8A5A48; --red: #8A5A48; --orange: #8F6845; --amber: #957446;
+}
+
+:root {
+  --hero-aspect: 1600 / 1062;
+  --hero-columns: minmax(0, 820px) minmax(22rem, 1fr);
+  --lang-btn-bg: rgba(8, 7, 6, .55);
+}
+@media (min-width: 960px) {
+  .hero h1 { font-size: clamp(4.5rem, 7vw, 6.5rem); }
+  .hero .sub { font-size: 1.2rem; }
+}
+.hero h1 { font-size: clamp(3rem, 14vw, 5.2rem); letter-spacing: .06em; font-weight: 400; line-height: 1; }
+.prog li:nth-child(1) .n { color: var(--pink); }
+.prog li:nth-child(2) .n { color: var(--orange); }
+.prog li:nth-child(3) .n { color: var(--amber); }
+.prog li:nth-child(4) .n { color: var(--pink); }
+.dates li:nth-child(1) time { color: var(--pink); }
+.dates li:nth-child(2) time { color: var(--red); }
+.dates li:nth-child(3) time { color: var(--orange); }
+.dates li:nth-child(4) time { color: var(--amber); }
+.bi.lyr .st { margin-top: .9rem; }
+
+/* Qui chante quoi */
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-family: var(--font-ui); font-size: .85rem; min-width: 24rem; }
+th, td { padding: .55rem .6rem; text-align: center; border-bottom: 1px solid var(--rule); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+tbody th { font-weight: 600; }
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+td.on { color: var(--gold); letter-spacing: .1em; }
