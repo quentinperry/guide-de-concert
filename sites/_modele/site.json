@@ -1,5 +1,6 @@
 {
   "name": "nouveau-concert",
+  "active": false,
   "urlPath": "/nouveau-concert/",
   "baseUrl": "https://quentinperry.github.io/guide-de-concert",
   "title": "Titre du guide",

@@ -43,6 +43,10 @@ def site_url(config: dict) -> str:
     return config["baseUrl"].rstrip("/") + config["urlPath"]
 
 
+def js_string(value: object) -> str:
+    return json.dumps(str(value), ensure_ascii=False).replace("</", "<\\/")
+
+
 def render_playlist(config: dict, lang: str, end: bool = False) -> str:
     playlist = config["playlist"]
     texts = playlist[lang]
@@ -189,6 +193,51 @@ def render_redirect(config: dict) -> str:
             "background": escape(config["themeColor"]),
             "text_color": escape(config["redirectTextColor"]),
             "accent_color": escape(config["redirectAccentColor"]),
+        },
+    )
+
+
+def render_home_redirect(config: dict, lang: str) -> str:
+    """Génère la redirection racine / ou /en/ vers le guide actif."""
+    if lang not in LANGS:
+        raise ValueError(f"Langue de redirection invalide: {lang}")
+    english = lang == "en"
+    meta = config["meta"]
+    texts = meta[lang]
+    url = site_url(config)
+    dedicated = config["urlPath"].strip("/") + "/"
+    target = ("../" if english else "") + dedicated + ("en/" if english else "")
+    canonical = url + ("en/" if english else "")
+    if english:
+        script_target = js_string(target)
+    else:
+        french_target = js_string(dedicated)
+        english_target = js_string(dedicated + "en/")
+        script_target = (
+            "((new URLSearchParams(location.search).get('lang') === 'en' || "
+            "location.hash === '#en') ? " + english_target + " : " + french_target + ")"
+        )
+    title = texts["redirectTitle"] if english else texts["title"]
+    description = texts["redirectDescription"] if english else texts["description"]
+    return render(
+        "home-redirect.html",
+        {
+            "lang": lang,
+            "title": escape(title),
+            "description": escape(description),
+            "target_url": escape(target),
+            "script_target": script_target,
+            "canonical_url": escape(canonical),
+            "og_site_name": escape(meta["ogSiteName"]),
+            "og_locale": escape(texts["locale"]),
+            "og_title": escape(texts["title"]),
+            "og_description": escape(texts["description"]),
+            "og_image": escape(url + texts["image"]),
+            "og_image_alt": escape(texts["imageAlt"]),
+            "background": escape(config["themeColor"]),
+            "text_color": escape(config["redirectTextColor"]),
+            "accent_color": escape(config["redirectAccentColor"]),
+            "link_label": "Open the English guide" if english else "Ouvrir le guide du programme actif",
         },
     )
 
@@ -344,9 +393,17 @@ def validate_html(path: Path, output_root: Path, node: str | None) -> None:
                     raise ValueError(f"{path}: JavaScript invalide: {result.stderr}")
 
 
+def select_active(configs: list[dict]) -> dict:
+    active = [config for config in configs if config["active"]]
+    if len(active) != 1:
+        names = ", ".join(config["name"] for config in active) or "aucun"
+        raise ValueError(f"Exactement un guide doit avoir active: true; trouvé: {names}")
+    return active[0]
+
+
 def validate_config(config: dict, site_dir: Path) -> None:
     required = [
-        "name", "urlPath", "baseUrl", "title", "description", "themeColor",
+        "name", "active", "urlPath", "baseUrl", "title", "description", "themeColor",
         "appName", "appNameEn", "manifest", "meta", "hero", "nav",
         "playlist", "footer", "js",
     ]
@@ -355,8 +412,12 @@ def validate_config(config: dict, site_dir: Path) -> None:
         raise ValueError(f"{site_dir}: clés absentes dans site.json: {missing}")
     if config["name"] != site_dir.name:
         raise ValueError(f"{site_dir}: name doit correspondre au nom du dossier")
+    if not isinstance(config["active"], bool):
+        raise ValueError(f"{site_dir}: active doit être true ou false")
     if not config["urlPath"].startswith("/") or not config["urlPath"].endswith("/"):
         raise ValueError(f"{site_dir}: urlPath doit commencer et finir par /")
+    if config["urlPath"] in ("/", "/en/"):
+        raise ValueError(f"{site_dir}: / et /en/ sont réservés aux redirections du guide actif")
     if ".." in Path(config["urlPath"]).parts:
         raise ValueError(f"{site_dir}: urlPath invalide")
     for lang in LANGS:
@@ -372,21 +433,27 @@ def build(output_root: Path, selected: list[str] | None = None) -> None:
     output_root = output_root.resolve()
     if output_root in (Path("/"), ROOT.resolve()):
         raise ValueError("Le dossier de sortie ne peut pas être la racine ou le dépôt")
-    configs = []
+    all_configs = []
     for site_dir in sorted(SITES.iterdir()):
         config_path = site_dir / "site.json"
         if not config_path.exists() or site_dir.name.startswith("_"):
             continue
         config = json.loads(config_path.read_text(encoding="utf-8"))
         validate_config(config, site_dir)
-        if selected and config["name"] not in selected:
-            continue
-        configs.append((site_dir, config))
-    if not configs:
+        all_configs.append((site_dir, config))
+    if not all_configs:
         raise ValueError("Aucun site à construire")
-    paths = [config["urlPath"] for _, config in configs]
+    paths = [config["urlPath"] for _, config in all_configs]
     if len(paths) != len(set(paths)):
         raise ValueError("Deux sites utilisent la même urlPath")
+    active_config = select_active([config for _, config in all_configs])
+    configs = [
+        (site_dir, config)
+        for site_dir, config in all_configs
+        if not selected or config["name"] in selected
+    ]
+    if not configs:
+        raise ValueError("Aucun site à construire")
     if output_root.exists():
         shutil.rmtree(output_root)
     output_root.mkdir(parents=True)
@@ -394,8 +461,7 @@ def build(output_root: Path, selected: list[str] | None = None) -> None:
     if not node:
         print("Avertissement: Node.js absent, syntaxe JavaScript non vérifiée")
     for site_dir, config in configs:
-        relative_output = config["urlPath"].strip("/")
-        destination = output_root / relative_output if relative_output else output_root
+        destination = output_root / config["urlPath"].strip("/")
         destination.mkdir(parents=True, exist_ok=True)
         assets = site_dir / "assets"
         if not assets.is_dir():
@@ -410,6 +476,17 @@ def build(output_root: Path, selected: list[str] | None = None) -> None:
             validate_html(html_path, output_root, node)
         count = sum(1 for path in destination.rglob("*") if path.is_file())
         print(f"OK {config['name']}: {config['urlPath']} ({count} fichiers)")
+
+    if not selected or any(config["name"] == active_config["name"] for _, config in configs):
+        home_pages = {
+            output_root / "index.html": render_home_redirect(active_config, "fr"),
+            output_root / "en/index.html": render_home_redirect(active_config, "en"),
+        }
+        (output_root / "en").mkdir(exist_ok=True)
+        for html_path, content in home_pages.items():
+            html_path.write_text(content, encoding="utf-8")
+            validate_html(html_path, output_root, node)
+        print(f"OK accueil: / et /en/ -> {active_config['urlPath']}")
 
 
 def main() -> None:

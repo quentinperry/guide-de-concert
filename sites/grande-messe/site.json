@@ -1,6 +1,7 @@
 {
   "name": "grande-messe",
-  "urlPath": "/",
+  "active": false,
+  "urlPath": "/mozart/",
   "baseUrl": "https://quentinperry.github.io/guide-de-concert",
   "title": "Guide de la Grande messe",
   "description": "Le guide du spectateur de la Grande messe en ut mineur de Mozart, avec Bizet, Rutter et Rameau, par le chœur et l'orchestre de l'Académie du Palais royal.",
@@ -12,7 +13,7 @@
   "manifest": {
     "name": "Mozart, Grande messe en ut mineur : le guide du spectateur",
     "short_name": "Messe en ut",
-    "id": null,
+    "id": "/guide-de-concert/mozart/",
     "background_color": "#080706",
     "theme_color": "#080706"
   },
