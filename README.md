@@ -1,4 +1,11 @@
-# Guide de concert
+# Guides de concert
+
+Deux guides, deux sites autonomes publiés depuis ce dépôt :
+
+- [Grande messe en ut mineur](https://quentinperry.github.io/guide-de-concert/) (décembre 2026), à la racine du dépôt ;
+- [Lobgesang et Joe Hisaishi](https://quentinperry.github.io/guide-de-concert/lobgesang/) (Cirque d'Hiver, 25 mai et 3 juin 2027), dans [`lobgesang/`](lobgesang/).
+
+## Grande messe en ut mineur
 
 Guide du spectateur pour la *Grande messe en ut mineur* de Mozart (avec Bizet et Rameau), par le chœur et l'orchestre de l'Académie du Palais royal, sous la direction de Jean-Philippe Sarcos.
 
@@ -8,7 +15,7 @@ Version anglaise : https://quentinperry.github.io/guide-de-concert/en/ (redirige
 
 <img src="qr-code.svg" alt="QR code vers le guide" width="200"> <img src="qr-code-en.svg" alt="QR code to the English guide" width="200">
 
-## Fichiers
+### Fichiers
 
 - `guide.html` : source de la page.
 - `index.html` : page autonome générée par `./build.sh`, publiée sur GitHub Pages à chaque push sur `main`.
