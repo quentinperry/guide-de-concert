@@ -99,4 +99,6 @@ Le workflow `.github/workflows/pages.yml` s’exécute sur `main` pour toute mod
 3. exécute les tests ;
 4. déploie uniquement `_site` avec GitHub Pages.
 
+Sur une pull request vers `main`, le même workflow exécute les étapes 1 à 3 sans rien déployer.
+
 Le build génère `/` et `/en/` comme redirections vers le guide actif, puis chaque guide à son URL dédiée avec sa variante `/en/`. Les fichiers `index.html` générés ne sont plus commités : ils sont produits à chaque build.
